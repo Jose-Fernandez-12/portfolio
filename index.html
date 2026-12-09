@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>JOSE FERNANDEZ — BACKEND / SYSTEMS</title>
-<meta name="description" content="Portafolio de Jose Fernandez — Desarrollador Backend. APIs REST, Ruby on Rails, Node.js, orquestación de datos y automatización." />
+<title>JOSE FERNANDEZ — BACKEND Y AUTOMATIZACIÓN</title>
+<meta name="description" content="Jose Fernandez, desarrollador backend en Barranquilla. Automatizo procesos repetitivos, persigo bugs hasta la causa raíz y construyo mis propias herramientas: OrquestaFlow y Colmena." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
@@ -188,6 +188,12 @@ section{border-bottom:1px solid var(--ink);position:relative}
 .barline{height:6px;background:var(--bone-2);border:1px solid var(--line);margin-top:12px;position:relative;overflow:hidden}
 .barline i{position:absolute;inset:0 auto 0 0;background:var(--red);width:0;transition:width 1.1s cubic-bezier(.2,.7,.3,1)}
 
+/* ---------- about ---------- */
+.aboutGrid{grid-template-columns:repeat(4,1fr)}
+@media(max-width:1100px){.aboutGrid{grid-template-columns:repeat(2,1fr)}.aboutGrid > div:nth-child(2){border-right:0}.aboutGrid > div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+@media(max-width:900px){.aboutGrid{grid-template-columns:1fr}}
+.aboutLede{font-size:clamp(14px,1.45vw,17px);line-height:1.5;max-width:62ch;margin:0;padding:16px 0 18px}
+
 /* ---------- stack ---------- */
 .stack{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));border-top:1px solid var(--line)}
 .stack div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 14px 16px;transition:background .2s,color .2s}
@@ -222,10 +228,11 @@ footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;p
 
 <header>
   <div class="bar">
-    <div class="sig"><span class="dot"></span> JF<span class="full"> — backend&nbsp;/&nbsp;systems</span></div>
+    <div class="sig"><span class="dot"></span> JF<span class="full"> — backend&nbsp;/&nbsp;automatización</span></div>
     <nav>
       <a href="#work">work</a>
       <a href="#now">now</a>
+      <a href="#about">about</a>
       <a href="#stack">stack</a>
       <a href="#exp">exp</a>
       <a href="#contact">contact</a>
@@ -242,7 +249,7 @@ footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;p
       <span>/ portfolio 2026</span>
       <span>/ barranquilla · colombia</span>
       <span>/ es — en (b1)</span>
-      <span class="red">/ disponible para proyectos</span>
+      <span class="red">/ siempre aprendiendo algo</span>
     </div>
     <h1 class="name disp">
       <span class="glitch" data-t="jose">jose</span><br>
@@ -263,7 +270,7 @@ footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;p
         <p class="lede" style="color:#fff">Analista de soporte y desarrollo en Consware desde marzo de 2025. En el día a día escribo SQL sobre bases en producción y scripts de Python que automatizan validaciones, y sigo cada incidencia hasta su causa raíz.</p>
         <p class="lede" style="color:#fff;margin-top:10px">Fuera del trabajo construyo dos herramientas propias: <b>OrquestaFlow</b>, para encadenar procesos repetitivos en un lienzo de nodos, y <b>Colmena</b>, para correr varios agentes de IA sobre el mismo repositorio.</p>
         <div class="lbl" style="margin-top:18px">/ estudiando</div>
-        <div class="disp" style="font-size:clamp(20px,2.6vw,34px);color:#fff;margin-top:4px">ingeniería — ibero</div>
+        <div class="disp" style="font-size:clamp(20px,2.6vw,34px);color:#fff;margin-top:4px">ingeniería de sistemas</div>
       </div>
     </div>
   </div>
@@ -439,7 +446,7 @@ footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;p
           <div class="lbl" style="margin-top:8px">dart · flutter</div>
         </div>
         <div>
-          <p>Control de finanzas personales hecho a la medida de mi propio flujo: ingresos, deudas con tarjeta y metas, sin las fricciones de las apps genéricas.</p>
+          <p>La hice porque ninguna app llevaba mis tarjetas como yo las necesito: ingresos, deudas con su fecha de corte y metas. La uso cada mes y la cambio cada vez que algo me estorba.</p>
           <div class="tags"><span class="tag">flutter</span><span class="tag">finanzas</span><span class="tag">uso propio</span></div>
         </div>
         <span class="toggle">+</span>
@@ -485,7 +492,7 @@ footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;p
           <div class="lbl" style="margin-top:8px">dart · flutter</div>
         </div>
         <div>
-          <p>App de tareas minimalista. Un ejercicio de estado limpio, persistencia y cero ceremonia en la interfaz.</p>
+          <p>Una app de tareas que hace tres cosas: crear, completar y borrar. La hice para practicar manejo de estado sin meter librerías de más.</p>
           <div class="tags"><span class="tag">flutter</span><span class="tag">state</span></div>
         </div>
         <span class="toggle">+</span>
@@ -528,7 +535,7 @@ footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;p
           <div class="lbl" style="margin-top:8px">ruby on rails · postgresql</div>
         </div>
         <div>
-          <p>API REST construida con Rails y PostgreSQL. Primeros pasos serios con el stack que después usaría en producción: modelos, asociaciones y pruebas.</p>
+          <p>Mi primera API seria en Rails: un catálogo de cómics con autores, colecciones y ejemplares, sobre PostgreSQL y con pruebas.</p>
           <div class="tags"><span class="tag">rails</span><span class="tag">postgres</span><span class="tag">api rest</span></div>
         </div>
         <span class="toggle">+</span>
@@ -590,10 +597,40 @@ footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;p
     </div>
     <div class="rv">
       <div class="lbl">● en curso</div>
-      <h4>ingeniería — ibero</h4>
-      <p>Cursando Ingeniería en la Corporación Universitaria Iberoamericana mientras trabajo por turnos. Álgebra lineal, cálculo y matemática discreta.</p>
+      <h4>ingeniería de sistemas — ibero</h4>
+      <p>Cursando Ingeniería de Sistemas en la Corporación Universitaria Iberoamericana.</p>
       <div class="barline" data-fill="45"><i></i></div>
       <div class="lbl" style="margin-top:6px">semestre en curso — 45%</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <div class="secHead rv"><h2>fuera del código</h2><span class="n lbl">/ 04 — sobre mí</span></div>
+    <p class="aboutLede rv">Lo que no cabe en un CV: lo que me engancha del trabajo y lo que hago cuando cierro el portátil.</p>
+  </div>
+  <div class="nowGrid aboutGrid">
+    <div class="rv">
+      <div class="lbl red">/ 01</div>
+      <h4>automatizar lo repetitivo</h4>
+      <p>Si una tarea se repite, no me deja en paz hasta que la automatizo. Esa manía terminó convertida en una herramienta entera: OrquestaFlow.</p>
+    </div>
+    <div class="rv">
+      <div class="lbl red">/ 02</div>
+      <h4>resolver problemas</h4>
+      <p>Me engancha más un bug raro que una tarea limpia. No me quedo con el parche: quiero entender por qué pasó, aunque haya que bajar hasta la base de datos.</p>
+    </div>
+    <div class="rv">
+      <div class="lbl red">/ 03</div>
+      <h4>aprender algo nuevo</h4>
+      <p>Aprendo construyendo. Para Colmena me metí con Rust y Tauri; para mis apps personales, con Flutter. Y en paralelo estudio Ingeniería de Sistemas.</p>
+    </div>
+    <div class="rv">
+      <div class="lbl red">/ 04</div>
+      <h4>el gym</h4>
+      <p>Cuando cierro el portátil, me voy al gym. Es mi manera de desconectar.</p>
     </div>
   </div>
 </section>
@@ -601,19 +638,21 @@ footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;p
 <!-- STACK -->
 <section id="stack">
   <div class="wrap">
-    <div class="secHead rv"><h2>stack</h2><span class="n lbl">/ 04 — herramientas</span></div>
+    <div class="secHead rv"><h2>stack</h2><span class="n lbl">/ 05 — herramientas</span></div>
   </div>
   <div class="stack">
-    <div class="rv"><span class="lbl">/ lenguajes</span><b>ruby</b><small>rails, rspec</small></div>
-    <div class="rv"><span class="lbl">/ lenguajes</span><b>python</b><small>automatización, scripts</small></div>
-    <div class="rv"><span class="lbl">/ lenguajes</span><b>javascript / ts</b><small>node, express, react</small></div>
-    <div class="rv"><span class="lbl">/ lenguajes</span><b>java</b><small>fundamentos oop</small></div>
+    <div class="rv"><span class="lbl">/ lenguajes</span><b>ruby</b><small>rails + rspec, lo que usé en koombea</small></div>
+    <div class="rv"><span class="lbl">/ lenguajes</span><b>python</b><small>mis scripts de validación en consware</small></div>
+    <div class="rv"><span class="lbl">/ lenguajes</span><b>javascript / ts</b><small>node + react, todo orquestaflow</small></div>
+    <div class="rv"><span class="lbl">/ lenguajes</span><b>java</b><small>fundamentos de poo</small></div>
+    <div class="rv"><span class="lbl">/ lenguajes</span><b>rust</b><small>el núcleo de colmena</small></div>
+    <div class="rv"><span class="lbl">/ móvil</span><b>dart · flutter</b><small>mis apps personales</small></div>
     <div class="rv"><span class="lbl">/ apis</span><b>rest · graphql</b><small>swagger / rswag</small></div>
-    <div class="rv"><span class="lbl">/ tiempo real</span><b>websockets</b><small>socket.io</small></div>
-    <div class="rv"><span class="lbl">/ datos</span><b>sql server</b><small>consultas complejas</small></div>
-    <div class="rv"><span class="lbl">/ datos</span><b>postgresql · mysql</b><small>modelado relacional</small></div>
-    <div class="rv"><span class="lbl">/ datos</span><b>mongodb · sqlite</b><small>nosql / embebido</small></div>
-    <div class="rv"><span class="lbl">/ testing</span><b>rspec · jest</b><small>cobertura y estabilidad</small></div>
+    <div class="rv"><span class="lbl">/ tiempo real</span><b>websockets</b><small>socket.io, progreso en vivo</small></div>
+    <div class="rv"><span class="lbl">/ datos</span><b>sql server</b><small>mi día a día en consware</small></div>
+    <div class="rv"><span class="lbl">/ datos</span><b>postgresql · mysql</b><small>detrás de mis apis en rails</small></div>
+    <div class="rv"><span class="lbl">/ datos</span><b>mongodb · sqlite</b><small>sqlite como nodo en orquestaflow</small></div>
+    <div class="rv"><span class="lbl">/ testing</span><b>rspec · jest</b><small>pruebas en rails y node</small></div>
     <div class="rv"><span class="lbl">/ devops</span><b>docker · ci/cd</b><small>git, github, gitlab</small></div>
     <div class="rv"><span class="lbl">/ proceso</span><b>scrum</b><small>certificado scrumstudy</small></div>
   </div>
@@ -622,7 +661,7 @@ footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;p
 <!-- EXPERIENCE -->
 <section id="exp">
   <div class="wrap">
-    <div class="secHead rv"><h2>trayectoria</h2><span class="n lbl">/ 05 — experiencia</span></div>
+    <div class="secHead rv"><h2>trayectoria</h2><span class="n lbl">/ 06 — experiencia</span></div>
 
     <div class="exp rv">
       <div>
@@ -632,9 +671,9 @@ footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;p
       <div>
         <h3>support &amp; development analyst</h3>
         <ul>
-          <li>Unifiqué varios procesos operativos en consultas SQL únicas sobre SQL Server.</li>
-          <li>Automaticé con Python validaciones de datos que antes se hacían a mano.</li>
-          <li>Resuelvo incidencias en bases de datos productivas hasta encontrar la causa raíz en la lógica de negocio.</li>
+          <li>Junté en una sola consulta de SQL Server procesos operativos que antes pedían varios pasos.</li>
+          <li>Pasé a scripts de Python validaciones de datos que el equipo hacía a mano.</li>
+          <li>Cuando algo falla en producción no me quedo en el síntoma: sigo la incidencia hasta la regla de negocio que la causa.</li>
         </ul>
       </div>
     </div>
@@ -661,7 +700,7 @@ footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;p
       <div>
         <h3>educación &amp; certificaciones</h3>
         <ul>
-          <li><b>Ingeniería (en curso)</b> — Corporación Universitaria Iberoamericana.</li>
+          <li><b>Ingeniería de Sistemas (en curso)</b> — Corporación Universitaria Iberoamericana.</li>
           <li><b>Tecnólogo en Análisis y Desarrollo de Sistemas de Información</b> — SENA, 2021–2022.</li>
           <li><b>Misión TIC 2022</b> — desarrollo de software, Universidad del Norte.</li>
           <li>Google Cloud Fundamentals: Core Infrastructure · Scrum Fundamentals Certified (SCRUMstudy) · Bases de datos NoSQL y SQL (SENA) · English Does Work Level 6 (SENA).</li>
@@ -674,8 +713,8 @@ footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;p
 <!-- CONTACT -->
 <section id="contact" class="contact">
   <div class="wrap">
-    <div class="secHead rv"><h2>hablemos</h2><span class="n lbl">/ 06 — contacto</span></div>
-    <div class="lbl" style="margin-top:14px">/ escríbeme</div>
+    <div class="secHead rv"><h2>hablemos</h2><span class="n lbl">/ 07 — contacto</span></div>
+    <div class="lbl" style="margin-top:14px">/ ¿tienes un proceso que se repite o un bug que nadie encuentra? escríbeme</div>
     <a class="bigmail rv" href="mailto:josefernandez012571@gmail.com">josefernandez012571@gmail.com</a>
   </div>
   <div class="links">
@@ -687,7 +726,7 @@ footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;p
 </section>
 <footer>
   <span>© 2026 jose fernandez llanos</span>
-  <span>backend / systems</span>
+  <span>backend / automatización</span>
   <span>colombia — gmt-5</span>
 </footer>
 </main>
