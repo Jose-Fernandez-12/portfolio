@@ -143,6 +143,9 @@ section{border-bottom:1px solid var(--ink);position:relative}
 .dcols ul{margin:0;padding-left:15px}
 .dcols li{margin:5px 0;font-size:12px;line-height:1.5}
 .dcols code{background:var(--bone);border:1px solid var(--line);padding:0 4px;font-size:11px}
+.dmedia{border-top:1px solid var(--line);background:var(--ink);padding:0}
+.dmedia video{display:block;width:100%;height:auto;max-height:62vh;object-fit:contain;background:#000}
+.dmediaCap{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:8px 16px;background:var(--ink);color:#8d8a84;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;border-top:1px solid #2a2a2a}
 .drepo{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:var(--ink);color:var(--bone);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;transition:background .2s}
 .drepo:hover{background:var(--red);color:#fff}
 @media(max-width:900px){.dcols{grid-template-columns:1fr}.dcols > div{border-right:0;border-bottom:1px solid var(--line)}}
@@ -290,7 +293,7 @@ footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;p
         <div class="dcols">
           <div>
             <span class="lbl red">/ qué hace</span>
-            <h5>qué resuelve</h5>
+            <h5>el problema</h5>
             <ul>
             <li>Abro un repositorio y lanzo varios agentes sobre él al mismo tiempo, cada uno con su tarea.</li>
             <li>Veo lo que escriben todos desde una ventana, en vez de ir saltando entre terminales y perder el hilo.</li>
@@ -334,10 +337,15 @@ footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;p
         <span class="toggle">+</span>
       </div>
       <div class="detail"><div class="inner">
+        <div class="dmedia">
+          <video src="media/orquestaflow-demo.mp4" poster="media/orquestaflow-poster.jpg" muted loop playsinline preload="none" controls></video>
+          <div class="dmediaCap"><span>demo real · 22 s · sin edición</span><span class="red">● grabado en local</span></div>
+        </div>
+        
         <div class="dcols">
           <div>
             <span class="lbl red">/ qué hace</span>
-            <h5>qué resuelve</h5>
+            <h5>el problema</h5>
             <ul>
             <li>Armo el proceso arrastrando nodos en un lienzo, en lugar de repetir la misma secuencia de pasos cada vez que necesito el resultado.</li>
             <li>El resultado de un nodo queda disponible para los que siguen. Pido el token una vez y las peticiones posteriores ya lo llevan.</li>
@@ -384,7 +392,7 @@ footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;p
         <div class="dcols">
           <div>
             <span class="lbl red">/ qué hace</span>
-            <h5>qué resuelve</h5>
+            <h5>el problema</h5>
             <ul>
             <li>Anotas cómo te sentiste y qué pasó ese día. Toma segundos.</li>
             <li>Con el tiempo aparecen los patrones: qué días caen y qué se repite antes de una mala racha.</li>
@@ -430,7 +438,7 @@ footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;p
         <div class="dcols">
           <div>
             <span class="lbl red">/ qué hace</span>
-            <h5>qué resuelve</h5>
+            <h5>el problema</h5>
             <ul>
             <li>Registra ingresos y gastos con mis categorías, no con las que trae una app genérica.</li>
             <li>Sigue las deudas de tarjeta con sus fechas de corte y de pago.</li>
@@ -476,7 +484,7 @@ footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;p
         <div class="dcols">
           <div>
             <span class="lbl red">/ qué hace</span>
-            <h5>qué resuelve</h5>
+            <h5>el problema</h5>
             <ul>
             <li>Crear, completar y borrar tareas. No hace nada más, a propósito.</li>
             <li>Las tareas siguen ahí cuando cierras la app.</li>
@@ -519,7 +527,7 @@ footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;p
         <div class="dcols">
           <div>
             <span class="lbl red">/ qué hace</span>
-            <h5>qué resuelve</h5>
+            <h5>el problema</h5>
             <ul>
             <li>API REST para un catálogo de cómics con colecciones, autores y ejemplares.</li>
             <li>Endpoints CRUD que cualquier frontend puede consumir.</li>
@@ -735,7 +743,10 @@ document.querySelectorAll('.projItem').forEach(item=>{
     item.classList.toggle('open', !was);
     head.setAttribute('aria-expanded', String(!was));
   };
-  head.addEventListener('click', open);
+  const vid = item.querySelector('video');
+  if(vid){ vid.addEventListener('click', e=>e.stopPropagation()); }
+  head.addEventListener('click', ()=>{ open(); const v=item.querySelector('video');
+    if(v){ if(item.classList.contains('open')){ v.play().catch(()=>{}); } else { v.pause(); } } });
   head.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(); } });
 });
 
