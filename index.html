@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>JOSE FERNANDEZ — BACKEND / SYSTEMS</title>
+<meta name="description" content="Portafolio de Jose Fernandez — Desarrollador Backend. APIs REST, Ruby on Rails, Node.js, orquestación de datos y automatización." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bone:#e8e6e1;
+  --bone-2:#dedbd4;
+  --ink:#0b0b0c;
+  --ink-soft:#4a4a4c;
+  --line:#b9b5ac;
+  --red:#ff2a14;
+  --grid: 1px;
+  --pad: clamp(14px, 3vw, 34px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bone);
+  color:var(--ink);
+  font-family:"JetBrains Mono", ui-monospace, monospace;
+  font-size:13px;
+  line-height:1.45;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{ /* grain */
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:9998;opacity:.16;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='0.5'/></svg>");
+}
+body::after{ /* vertical grid rails */
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(90deg, var(--line) var(--grid), transparent var(--grid));
+  background-size:calc(100% / 12) 100%;
+  opacity:.38;
+}
+@media(max-width:800px){ body::after{background-size:calc(100% / 4) 100%;} }
+
+a{color:inherit;text-decoration:none}
+.disp{font-family:"Archivo",sans-serif;font-variation-settings:"wdth" 125,"wght" 800;letter-spacing:-.03em;line-height:.82;text-transform:lowercase}
+.lbl{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft)}
+.red{color:var(--red)}
+.wrap{position:relative;z-index:1;max-width:1600px;margin:0 auto;padding:0 var(--pad)}
+.rule{height:1px;background:var(--ink);opacity:.85}
+.rule-thin{height:1px;background:var(--line)}
+
+/* ---------- progress + cursor ---------- */
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:var(--red);z-index:9999}
+#cross{position:fixed;z-index:9997;pointer-events:none;inset:0;display:none}
+@media(hover:hover) and (pointer:fine){ #cross{display:block} }
+#cross i{position:absolute;background:var(--red);opacity:.5}
+#cross .h{left:0;width:100%;height:1px}
+#cross .v{top:0;height:100%;width:1px}
+
+/* ---------- top bar ---------- */
+header{position:fixed;top:0;left:0;right:0;z-index:9000;background:rgba(232,230,225,.86);backdrop-filter:blur(2px);border-bottom:1px solid var(--ink)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:9px var(--pad);max-width:1600px;margin:0 auto}
+.bar nav{display:flex;gap:clamp(10px,2vw,26px)}
+.bar nav a{font-size:10px;letter-spacing:.16em;text-transform:uppercase;position:relative;padding-bottom:2px}
+.bar nav a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--red);transition:width .25s ease}
+.bar nav a:hover::after,.bar nav a.on::after{width:100%}
+.bar .sig{font-size:10px;letter-spacing:.16em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.dot{width:7px;height:7px;background:var(--red);border-radius:50%;animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.25;transform:scale(.7)}}
+@media(max-width:700px){ .bar nav a:nth-child(n+4){display:none} }
+
+/* ---------- hero ---------- */
+main{padding-top:38px}
+.hero{border-bottom:1px solid var(--ink);padding:clamp(18px,4vw,42px) 0 0}
+.metaline{display:flex;flex-wrap:wrap;gap:6px 26px;padding-bottom:12px}
+.name{font-size:clamp(46px,14.2vw,215px);margin:0;position:relative}
+.name span{display:inline-block}
+.name .glitch{position:relative}
+.name .glitch::before,.name .glitch::after{content:attr(data-t);position:absolute;left:0;top:0;width:100%;opacity:0}
+.name .glitch:hover::before{opacity:.9;color:var(--red);transform:translate(4px,-3px);mix-blend-mode:multiply;animation:gl .22s steps(2) infinite}
+.name .glitch:hover::after{opacity:.9;color:#00b5ff;transform:translate(-4px,3px);mix-blend-mode:multiply;animation:gl .18s steps(2) infinite reverse}
+@keyframes gl{0%{clip-path:inset(0 0 72% 0)}50%{clip-path:inset(46% 0 18% 0)}100%{clip-path:inset(82% 0 0 0)}}
+.heroGrid{display:grid;grid-template-columns:1.25fr .9fr;gap:0;border-top:1px solid var(--ink);margin-top:clamp(10px,2vw,22px)}
+@media(max-width:900px){.heroGrid{grid-template-columns:1fr}}
+.heroGrid > div{padding:16px 18px 20px}
+.heroGrid > div + div{border-left:1px solid var(--ink)}
+@media(max-width:900px){.heroGrid > div + div{border-left:0;border-top:1px solid var(--ink)}}
+.lede{font-size:clamp(14px,1.45vw,17px);line-height:1.5;max-width:60ch;margin:10px 0 0}
+.heroRed{background:var(--red);color:#fff}
+.heroRed .lbl{color:rgba(255,255,255,.75)}
+.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.statrow b{font-family:"Archivo";font-variation-settings:"wdth" 125,"wght" 800;font-size:clamp(22px,3vw,40px);display:block;line-height:1}
+
+/* ---------- marquee ---------- */
+.marq{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);background:var(--ink);color:var(--bone);overflow:hidden;white-space:nowrap}
+.marq .track{display:inline-flex;gap:0;animation:slide 32s linear infinite;will-change:transform}
+.marq:hover .track{animation-play-state:paused}
+.marq .track span{font-family:"Archivo";font-variation-settings:"wdth" 125,"wght" 700;font-size:clamp(18px,3vw,38px);text-transform:lowercase;padding:8px 26px;opacity:.92}
+.marq .track span em{font-style:normal;color:var(--red)}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+section{border-bottom:1px solid var(--ink);position:relative}
+.secHead{display:flex;align-items:baseline;justify-content:space-between;gap:18px;padding:10px 0 8px;border-bottom:1px solid var(--line)}
+.secHead h2{font-family:"Archivo";font-variation-settings:"wdth" 125,"wght" 800;text-transform:lowercase;letter-spacing:-.03em;font-size:clamp(28px,5.6vw,74px);margin:0;line-height:.9}
+.secHead .n{font-size:10px;letter-spacing:.2em}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s cubic-bezier(.2,.7,.3,1),transform .6s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.marq .track{animation:none}}
+
+/* ---------- work ---------- */
+.proj{display:grid;grid-template-columns:62px 1.1fr 1.5fr 44px;grid-template-areas:"idx title desc arrow";gap:18px;align-items:start;padding:22px 0;border-bottom:1px solid var(--line);cursor:pointer;transition:background .25s,padding .25s,color .25s}
+.proj .idx{grid-area:idx}
+.proj > div:nth-of-type(1){grid-area:title}
+.proj > div:nth-of-type(2){grid-area:desc}
+.proj .arrow{grid-area:arrow;justify-self:end}
+.proj:hover{background:var(--ink);color:var(--bone);padding-left:14px;padding-right:14px}
+.proj:hover .lbl{color:rgba(232,230,225,.6)}
+.proj:hover .tag{border-color:rgba(232,230,225,.45)}
+.proj:hover .arrow{color:var(--red);transform:translate(4px,-4px)}
+.proj h3{font-family:"Archivo";font-variation-settings:"wdth" 118,"wght" 800;text-transform:lowercase;letter-spacing:-.025em;font-size:clamp(24px,3.6vw,46px);margin:0;line-height:.9}
+.proj p{margin:8px 0 0;max-width:52ch;font-size:12.5px;color:inherit;opacity:.85}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tag{border:1px solid var(--line);padding:2px 8px;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase}
+.tag.hot{background:var(--red);border-color:var(--red);color:#fff}
+.arrow{font-family:"Archivo";font-size:26px;line-height:1;transition:transform .25s,color .25s}
+.idx{font-family:"Archivo";font-variation-settings:"wdth" 125,"wght" 800;font-size:clamp(18px,2vw,26px);opacity:.35}
+@media(max-width:1000px){
+  .proj{grid-template-columns:46px 1fr;grid-template-areas:"idx title" "desc desc";gap:10px 14px}
+  .proj .arrow{display:none}
+  .proj p{max-width:none}
+}
+
+/* ---------- now / status ---------- */
+.nowGrid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+@media(max-width:900px){.nowGrid{grid-template-columns:1fr}}
+.nowGrid > div{padding:20px 18px;border-right:1px solid var(--line)}
+.nowGrid > div:last-child{border-right:0}
+@media(max-width:900px){.nowGrid > div{border-right:0;border-bottom:1px solid var(--line)}}
+.nowGrid h4{font-family:"Archivo";font-variation-settings:"wdth" 118,"wght" 700;text-transform:lowercase;font-size:clamp(19px,2.3vw,28px);margin:10px 0 6px;line-height:.95;letter-spacing:-.02em}
+.barline{height:6px;background:var(--bone-2);border:1px solid var(--line);margin-top:12px;position:relative;overflow:hidden}
+.barline i{position:absolute;inset:0 auto 0 0;background:var(--red);width:0;transition:width 1.1s cubic-bezier(.2,.7,.3,1)}
+
+/* ---------- stack ---------- */
+.stack{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));border-top:1px solid var(--line)}
+.stack div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 14px 16px;transition:background .2s,color .2s}
+.stack div:hover{background:var(--ink);color:var(--bone)}
+.stack div:hover .lbl{color:var(--red)}
+.stack b{display:block;font-family:"Archivo";font-variation-settings:"wdth" 110,"wght" 700;font-size:15px;margin-top:8px;text-transform:lowercase;letter-spacing:-.01em}
+.stack small{display:block;font-size:11px;opacity:.7;margin-top:3px}
+
+/* ---------- experience ---------- */
+.exp{display:grid;grid-template-columns:200px 1fr;gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}
+@media(max-width:800px){.exp{grid-template-columns:1fr;gap:6px}}
+.exp h3{font-family:"Archivo";font-variation-settings:"wdth" 115,"wght" 700;font-size:clamp(20px,2.6vw,32px);margin:0 0 6px;text-transform:lowercase;letter-spacing:-.02em;line-height:.95}
+.exp ul{margin:8px 0 0;padding-left:16px}
+.exp li{margin:4px 0;max-width:72ch}
+
+/* ---------- contact ---------- */
+.contact{background:var(--ink);color:var(--bone);border-bottom:0}
+.contact .secHead{border-bottom-color:#333}
+.contact .lbl{color:#8d8a84}
+.bigmail{font-family:"Archivo";font-variation-settings:"wdth" 118,"wght" 800;text-transform:lowercase;font-size:clamp(17px,4.25vw,58px);letter-spacing:-.035em;display:block;padding:14px 0 22px;line-height:1;word-break:break-word;transition:color .2s}
+.bigmail:hover{color:var(--red)}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));border-top:1px solid #333}
+.links a{padding:18px;border-right:1px solid #333;display:flex;justify-content:space-between;align-items:center;transition:background .2s,color .2s;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.links a:last-child{border-right:0}
+.links a:hover{background:var(--red);color:#fff}
+footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;padding:14px var(--pad);background:var(--ink);color:#78756f;font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<div id="cross"><i class="h"></i><i class="v"></i></div>
+
+<header>
+  <div class="bar">
+    <div class="sig"><span class="dot"></span> JF — backend&nbsp;/&nbsp;systems</div>
+    <nav>
+      <a href="#work">work</a>
+      <a href="#now">now</a>
+      <a href="#stack">stack</a>
+      <a href="#exp">exp</a>
+      <a href="#contact">contact</a>
+    </nav>
+    <div class="sig" id="clock">--:--:-- COT</div>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="metaline lbl">
+      <span>/ portfolio 2026</span>
+      <span>/ barranquilla · colombia</span>
+      <span>/ es — en (b1)</span>
+      <span class="red">/ disponible para proyectos</span>
+    </div>
+    <h1 class="name disp">
+      <span class="glitch" data-t="jose">jose</span><br>
+      <span class="glitch" data-t="fernandez">fernandez</span>
+    </h1>
+    <div class="heroGrid">
+      <div>
+        <div class="lbl">/ 00 — perfil</div>
+        <p class="lede">Desarrollador <b>backend</b>. Construyo APIs REST con <b>Ruby on Rails</b> y <b>Node/Express</b>, automatizo procesos con <b>Python</b> y diseño sistemas que mueven datos entre máquinas sin que nadie tenga que mirarlos. Pruebas con RSpec, SQL pesado y arquitecturas que aguantan.</p>
+        <div class="statrow">
+          <div><b>4+</b><span class="lbl">años en código</span></div>
+          <div><b>7</b><span class="lbl">repos públicos</span></div>
+          <div><b class="red">2</b><span class="lbl">productos propios</span></div>
+        </div>
+      </div>
+      <div class="heroRed">
+        <div class="lbl">/ 01 — señal actual</div>
+        <p class="lede" style="color:#fff">Analista de Soporte &amp; Desarrollo en <b>Consware</b> desde marzo 2025. En paralelo construyo <b>Colmena</b> y <b>OrquestaFlow</b>: dos herramientas que nacieron de problemas reales que tenía en el trabajo.</p>
+        <div class="lbl" style="margin-top:18px">/ estudiando</div>
+        <div class="disp" style="font-size:clamp(20px,2.6vw,34px);color:#fff;margin-top:4px">ingeniería — ibero</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marq">
+  <div class="track">
+    <span>ruby on rails</span><span class="red">—</span><span>node<em>.</em>js</span><span class="red">—</span><span>python</span><span class="red">—</span><span>typescript</span><span class="red">—</span><span>postgresql</span><span class="red">—</span><span>sql server</span><span class="red">—</span><span>docker</span><span class="red">—</span><span>rspec</span><span class="red">—</span><span>websockets</span><span class="red">—</span><span>rust</span><span class="red">—</span>
+    <span>ruby on rails</span><span class="red">—</span><span>node<em>.</em>js</span><span class="red">—</span><span>python</span><span class="red">—</span><span>typescript</span><span class="red">—</span><span>postgresql</span><span class="red">—</span><span>sql server</span><span class="red">—</span><span>docker</span><span class="red">—</span><span>rspec</span><span class="red">—</span><span>websockets</span><span class="red">—</span><span>rust</span><span class="red">—</span>
+  </div>
+</div>
+
+<!-- WORK -->
+<section id="work">
+  <div class="wrap">
+    <div class="secHead rv"><h2>trabajo seleccionado</h2><span class="n lbl">/ 02 — 006 proyectos</span></div>
+
+    <a class="proj rv" href="https://github.com/Jose-Fernandez-12/colmena" target="_blank" rel="noopener">
+      <span class="idx">001</span>
+      <div>
+        <h3>colmena</h3>
+        <div class="lbl" style="margin-top:8px">rust · tauri · desktop</div>
+      </div>
+      <div>
+        <p>App de escritorio para orquestar muchos agentes de IA a la vez (Claude Code, Hermes, Antigravity). Un panel, varios cerebros trabajando en paralelo sobre el mismo repositorio.</p>
+        <div class="tags"><span class="tag hot">en construcción</span><span class="tag">rust</span><span class="tag">agentes ia</span><span class="tag">multi-proceso</span></div>
+      </div>
+      <span class="arrow">↗</span>
+    </a>
+
+    <a class="proj rv" href="https://github.com/Jose-Fernandez-12/OrquestaFlow" target="_blank" rel="noopener">
+      <span class="idx">002</span>
+      <div>
+        <h3>orquestaflow</h3>
+        <div class="lbl" style="margin-top:8px">typescript · node · react</div>
+      </div>
+      <div>
+        <p>Plataforma de orquestación de flujos de datos con editor visual drag &amp; drop. Nodos HTTP, scraping y conexión a SQLite/SQL Server. Ejecución paralela mediante grafos dirigidos, monitoreo en vivo por WebSockets y tareas programadas con cron.</p>
+        <div class="tags"><span class="tag hot">activo</span><span class="tag">websockets</span><span class="tag">socket.io</span><span class="tag">sql server</span><span class="tag">grafos dirigidos</span></div>
+      </div>
+      <span class="arrow">↗</span>
+    </a>
+
+    <a class="proj rv" href="https://github.com/Jose-Fernandez-12/daily_sense" target="_blank" rel="noopener">
+      <span class="idx">003</span>
+      <div>
+        <h3>daily sense</h3>
+        <div class="lbl" style="margin-top:8px">dart · flutter</div>
+      </div>
+      <div>
+        <p>Diario emocional inteligente y privado. Registra estados de ánimo en el tiempo y devuelve patrones legibles, sin mandar nada fuera del dispositivo.</p>
+        <div class="tags"><span class="tag">flutter</span><span class="tag">local-first</span><span class="tag">privacidad</span></div>
+      </div>
+      <span class="arrow">↗</span>
+    </a>
+
+    <a class="proj rv" href="https://github.com/Jose-Fernandez-12/Finanzas-Gastos" target="_blank" rel="noopener">
+      <span class="idx">004</span>
+      <div>
+        <h3>finanzas · gastos</h3>
+        <div class="lbl" style="margin-top:8px">dart · flutter</div>
+      </div>
+      <div>
+        <p>Control de finanzas personales hecho a la medida de mi propio flujo: ingresos, deudas con tarjeta y metas, sin las fricciones de las apps genéricas.</p>
+        <div class="tags"><span class="tag">flutter</span><span class="tag">finanzas</span><span class="tag">uso propio</span></div>
+      </div>
+      <span class="arrow">↗</span>
+    </a>
+
+    <a class="proj rv" href="https://github.com/Jose-Fernandez-12/Task_Flow" target="_blank" rel="noopener">
+      <span class="idx">005</span>
+      <div>
+        <h3>task flow</h3>
+        <div class="lbl" style="margin-top:8px">dart · flutter</div>
+      </div>
+      <div>
+        <p>App de tareas minimalista. Un ejercicio de estado limpio, persistencia y cero ceremonia en la interfaz.</p>
+        <div class="tags"><span class="tag">flutter</span><span class="tag">state</span></div>
+      </div>
+      <span class="arrow">↗</span>
+    </a>
+
+    <a class="proj rv" href="https://github.com/Jose-Fernandez-12/comics_geek_backend" target="_blank" rel="noopener">
+      <span class="idx">006</span>
+      <div>
+        <h3>comics geek — api</h3>
+        <div class="lbl" style="margin-top:8px">ruby on rails · postgresql</div>
+      </div>
+      <div>
+        <p>API REST construida con Rails y PostgreSQL. Primeros pasos serios con el stack que después usaría en producción: modelos, asociaciones y pruebas.</p>
+        <div class="tags"><span class="tag">rails</span><span class="tag">postgres</span><span class="tag">api rest</span></div>
+      </div>
+      <span class="arrow">↗</span>
+    </a>
+  </div>
+</section>
+
+<!-- NOW -->
+<section id="now">
+  <div class="wrap">
+    <div class="secHead rv"><h2>en lo que estoy ahora</h2><span class="n lbl">/ 03 — status</span></div>
+  </div>
+  <div class="nowGrid">
+    <div class="rv">
+      <div class="lbl red">● activo · diciembre 2026</div>
+      <h4>colmena</h4>
+      <p>Orquestador de agentes de IA en Rust. Trabajando en el sistema de validación y revisión independiente, y en el tema claro por defecto.</p>
+      <div class="barline" data-fill="62"><i></i></div>
+      <div class="lbl" style="margin-top:6px">núcleo funcional — 62%</div>
+    </div>
+    <div class="rv">
+      <div class="lbl red">● activo</div>
+      <h4>orquestaflow v2</h4>
+      <p>Exportación de consultas a Excel, nodos de scraping más estables y programación de flujos por cron. Último release mergeado a <b>main</b>.</p>
+      <div class="barline" data-fill="80"><i></i></div>
+      <div class="lbl" style="margin-top:6px">v2.0.1 en producción local — 80%</div>
+    </div>
+    <div class="rv">
+      <div class="lbl">● en curso</div>
+      <h4>ingeniería — ibero</h4>
+      <p>Cursando Ingeniería en la Corporación Universitaria Iberoamericana mientras trabajo por turnos. Álgebra lineal, cálculo y matemática discreta.</p>
+      <div class="barline" data-fill="45"><i></i></div>
+      <div class="lbl" style="margin-top:6px">semestre en curso — 45%</div>
+    </div>
+  </div>
+</section>
+
+<!-- STACK -->
+<section id="stack">
+  <div class="wrap">
+    <div class="secHead rv"><h2>stack</h2><span class="n lbl">/ 04 — herramientas</span></div>
+  </div>
+  <div class="stack">
+    <div class="rv"><span class="lbl">/ lenguajes</span><b>ruby</b><small>rails, rspec</small></div>
+    <div class="rv"><span class="lbl">/ lenguajes</span><b>python</b><small>automatización, scripts</small></div>
+    <div class="rv"><span class="lbl">/ lenguajes</span><b>javascript / ts</b><small>node, express, react</small></div>
+    <div class="rv"><span class="lbl">/ lenguajes</span><b>java</b><small>fundamentos oop</small></div>
+    <div class="rv"><span class="lbl">/ apis</span><b>rest · graphql</b><small>swagger / rswag</small></div>
+    <div class="rv"><span class="lbl">/ tiempo real</span><b>websockets</b><small>socket.io</small></div>
+    <div class="rv"><span class="lbl">/ datos</span><b>sql server</b><small>consultas complejas</small></div>
+    <div class="rv"><span class="lbl">/ datos</span><b>postgresql · mysql</b><small>modelado relacional</small></div>
+    <div class="rv"><span class="lbl">/ datos</span><b>mongodb · sqlite</b><small>nosql / embebido</small></div>
+    <div class="rv"><span class="lbl">/ testing</span><b>rspec · jest</b><small>cobertura y estabilidad</small></div>
+    <div class="rv"><span class="lbl">/ devops</span><b>docker · ci/cd</b><small>git, github, gitlab</small></div>
+    <div class="rv"><span class="lbl">/ proceso</span><b>scrum</b><small>certificado scrumstudy</small></div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="exp">
+  <div class="wrap">
+    <div class="secHead rv"><h2>trayectoria</h2><span class="n lbl">/ 05 — experiencia</span></div>
+
+    <div class="exp rv">
+      <div>
+        <div class="lbl red">mar 2025 — actual</div>
+        <div class="lbl">consware</div>
+      </div>
+      <div>
+        <h3>support &amp; development analyst</h3>
+        <ul>
+          <li>Diseño y optimización de consultas SQL complejas, unificando múltiples procesos operativos en flujos únicos.</li>
+          <li>Desarrollo de scripts en Python para automatizar tareas repetitivas y validaciones de datos.</li>
+          <li>Análisis y resolución de incidencias sobre bases de datos productivas, identificando causas raíz en la lógica de negocio.</li>
+          <li>Trabajo en equipos ágiles bajo metodología Scrum.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp rv">
+      <div>
+        <div class="lbl">jun — dic 2022</div>
+        <div class="lbl">koombea</div>
+      </div>
+      <div>
+        <h3>backend developer — prácticas sena</h3>
+        <ul>
+          <li>Desarrollo de APIs REST con Ruby on Rails aplicando buenas prácticas y principios de escalabilidad.</li>
+          <li>Implementación de pruebas automatizadas con RSpec, mejorando cobertura y estabilidad del código.</li>
+          <li>Documentación de APIs con Swagger/RSwag para integración con frontend y terceros.</li>
+          <li>Participación en ceremonias Scrum dentro de un equipo ágil.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp rv">
+      <div>
+        <div class="lbl">formación</div>
+        <div class="lbl">— </div>
+      </div>
+      <div>
+        <h3>educación &amp; certificaciones</h3>
+        <ul>
+          <li><b>Ingeniería (en curso)</b> — Corporación Universitaria Iberoamericana.</li>
+          <li><b>Tecnólogo en Análisis y Desarrollo de Sistemas de Información</b> — SENA, 2021–2022.</li>
+          <li><b>Misión TIC 2022</b> — desarrollo de software, Universidad del Norte.</li>
+          <li>Google Cloud Fundamentals: Core Infrastructure · Scrum Fundamentals Certified (SCRUMstudy) · Bases de datos NoSQL y SQL (SENA) · English Does Work Level 6 (SENA).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="secHead rv"><h2>hablemos</h2><span class="n lbl">/ 06 — contacto</span></div>
+    <div class="lbl" style="margin-top:14px">/ escríbeme</div>
+    <a class="bigmail rv" href="mailto:josefernandez012571@gmail.com">josefernandez012571@gmail.com</a>
+  </div>
+  <div class="links">
+    <a href="https://github.com/Jose-Fernandez-12" target="_blank" rel="noopener">github <span>↗</span></a>
+    <a href="https://linkedin.com/in/jose-fernandez-llanos" target="_blank" rel="noopener">linkedin <span>↗</span></a>
+    <a href="tel:+573147045921">+57 314 704 5921 <span>↗</span></a>
+    <a href="mailto:josefernandez012571@gmail.com">email <span>↗</span></a>
+  </div>
+</section>
+<footer>
+  <span>© 2026 jose fernandez llanos</span>
+  <span>backend / systems</span>
+  <span>colombia — gmt-5</span>
+</footer>
+</main>
+
+<script>
+// clock
+function tick(){
+  const d = new Date(new Date().toLocaleString('en-US',{timeZone:'America/Bogota'}));
+  const p = n => String(n).padStart(2,'0');
+  const el = document.getElementById('clock');
+  if(el) el.textContent = p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds())+' COT';
+}
+tick(); setInterval(tick,1000);
+
+// scroll progress
+const prog = document.getElementById('prog');
+function onScroll(){
+  const h = document.documentElement.scrollHeight - window.innerHeight;
+  prog.style.width = (h>0 ? (window.scrollY/h)*100 : 0) + '%';
+  // nav active
+  let cur = '';
+  document.querySelectorAll('section[id]').forEach(s=>{
+    if(window.scrollY >= s.offsetTop - 120) cur = s.id;
+  });
+  document.querySelectorAll('.bar nav a').forEach(a=>{
+    a.classList.toggle('on', a.getAttribute('href') === '#'+cur);
+  });
+}
+window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+// crosshair
+const cx = document.getElementById('cross');
+if(cx){
+  const hL = cx.querySelector('.h'), vL = cx.querySelector('.v');
+  window.addEventListener('mousemove', e=>{
+    hL.style.top = e.clientY+'px';
+    vL.style.left = e.clientX+'px';
+  });
+}
+
+// reveal + progress bars
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(en=>{
+    if(en.isIntersecting){
+      en.target.classList.add('in');
+      const b = en.target.querySelector('.barline');
+      if(b) setTimeout(()=>{ b.querySelector('i').style.width = b.dataset.fill+'%'; }, 220);
+      io.unobserve(en.target);
+    }
+  });
+},{threshold:.12, rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach((el,i)=>{ el.style.transitionDelay = (i%6)*45+'ms'; io.observe(el); });
+
+// scramble headline on load
+const CH = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ#%&/0123456789';
+document.querySelectorAll('.name .glitch').forEach((el,k)=>{
+  const final = el.dataset.t; let f = 0;
+  const id = setInterval(()=>{
+    el.textContent = final.split('').map((c,i)=> i < f ? c : CH[Math.floor(Math.random()*CH.length)].toLowerCase()).join('');
+    f += .5;
+    if(f > final.length){ clearInterval(id); el.textContent = final; }
+  }, 42 + k*8);
+});
+</script>
+</body>
+</html>
