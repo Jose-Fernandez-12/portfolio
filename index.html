@@ -127,7 +127,26 @@ section{border-bottom:1px solid var(--ink);position:relative}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.marq .track{animation:none}}
 
 /* ---------- work ---------- */
-.proj{display:grid;grid-template-columns:62px 1.1fr 1.5fr 44px;grid-template-areas:"idx title desc arrow";gap:18px;align-items:start;padding:22px 0;border-bottom:1px solid var(--line);cursor:pointer;transition:background .25s,padding .25s,color .25s}
+.projItem{border-bottom:1px solid var(--line)}
+.projItem.open .proj{background:var(--ink);color:var(--bone);padding-left:14px;padding-right:14px}
+.projItem.open .proj .lbl{color:rgba(232,230,225,.6)}
+.projItem.open .proj .tag{border-color:rgba(232,230,225,.45)}
+.projItem.open .toggle{color:var(--red);transform:rotate(45deg)}
+.toggle{grid-area:arrow;justify-self:end;font-family:"Archivo";font-size:30px;line-height:.8;transition:transform .3s cubic-bezier(.2,.7,.3,1),color .25s;display:block}
+.detail{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.7,.3,1)}
+.projItem.open .detail{grid-template-rows:1fr}
+.detail > .inner{overflow:hidden}
+.dcols{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);background:var(--bone-2)}
+.dcols > div{padding:16px 16px 20px;border-right:1px solid var(--line)}
+.dcols > div:last-child{border-right:0}
+.dcols h5{margin:8px 0 8px;font-family:"Archivo";font-variation-settings:"wdth" 112,"wght" 700;text-transform:lowercase;font-size:17px;letter-spacing:-.01em}
+.dcols ul{margin:0;padding-left:15px}
+.dcols li{margin:5px 0;font-size:12px;line-height:1.5}
+.dcols code{background:var(--bone);border:1px solid var(--line);padding:0 4px;font-size:11px}
+.drepo{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:var(--ink);color:var(--bone);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;transition:background .2s}
+.drepo:hover{background:var(--red);color:#fff}
+@media(max-width:900px){.dcols{grid-template-columns:1fr}.dcols > div{border-right:0;border-bottom:1px solid var(--line)}}
+.proj{display:grid;grid-template-columns:62px 1.1fr 1.5fr 44px;grid-template-areas:"idx title desc arrow";gap:18px;align-items:start;padding:22px 0;cursor:pointer;user-select:none;transition:background .25s,padding .25s,color .25s}
 .proj .idx{grid-area:idx}
 .proj > div:nth-of-type(1){grid-area:title}
 .proj > div:nth-of-type(2){grid-area:desc}
@@ -144,8 +163,9 @@ section{border-bottom:1px solid var(--ink);position:relative}
 .arrow{font-family:"Archivo";font-size:26px;line-height:1;transition:transform .25s,color .25s}
 .idx{font-family:"Archivo";font-variation-settings:"wdth" 125,"wght" 800;font-size:clamp(18px,2vw,26px);opacity:.35}
 @media(max-width:1000px){
-  .proj{grid-template-columns:46px 1fr;grid-template-areas:"idx title" "desc desc";gap:10px 14px}
+  .proj{grid-template-columns:46px 1fr 28px;grid-template-areas:"idx title arrow" "desc desc desc";gap:10px 14px}
   .proj .arrow{display:none}
+  .proj .toggle{display:block;align-self:start;font-size:26px}
   .proj p{max-width:none}
 }
 
@@ -250,85 +270,282 @@ footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;p
 <!-- WORK -->
 <section id="work">
   <div class="wrap">
-    <div class="secHead rv"><h2>trabajo seleccionado</h2><span class="n lbl">/ 02 — 006 proyectos</span></div>
+    <div class="secHead rv"><h2>trabajo seleccionado</h2><span class="n lbl">/ 02 — 006 proyectos · toca para abrir</span></div>
 
-    <a class="proj rv" href="https://github.com/Jose-Fernandez-12/colmena" target="_blank" rel="noopener">
-      <span class="idx">001</span>
-      <div>
-        <h3>colmena</h3>
-        <div class="lbl" style="margin-top:8px">rust · tauri · desktop</div>
+    <article class="projItem rv">
+      <div class="proj" role="button" tabindex="0" aria-expanded="false">
+        <span class="idx">001</span>
+        <div>
+          <h3>colmena</h3>
+          <div class="lbl" style="margin-top:8px">rust · tauri · desktop</div>
+        </div>
+        <div>
+          <p>App de escritorio para orquestar muchos agentes de IA a la vez (Claude Code, Hermes, Antigravity). Un panel, varios cerebros trabajando en paralelo sobre el mismo repositorio.</p>
+          <div class="tags"><span class="tag hot">en construcción</span><span class="tag">rust</span><span class="tag">agentes ia</span><span class="tag">multi-proceso</span></div>
+        </div>
+        <span class="toggle">+</span>
       </div>
-      <div>
-        <p>App de escritorio para orquestar muchos agentes de IA a la vez (Claude Code, Hermes, Antigravity). Un panel, varios cerebros trabajando en paralelo sobre el mismo repositorio.</p>
-        <div class="tags"><span class="tag hot">en construcción</span><span class="tag">rust</span><span class="tag">agentes ia</span><span class="tag">multi-proceso</span></div>
+      <div class="detail"><div class="inner">
+        <div class="dcols">
+          <div>
+            <span class="lbl red">/ qué hace</span>
+            <h5>el problema</h5>
+            <ul>
+            <li>Abres un repositorio y lanzas varios agentes de IA sobre él <b>al mismo tiempo</b>, cada uno con su propia tarea.</li>
+            <li>Ves la salida de todos en vivo desde una sola ventana, sin saltar entre terminales.</li>
+            <li>Soporta Claude Code, Hermes y Antigravity bajo la misma interfaz.</li>
+            </ul>
+          </div>
+          <div>
+            <span class="lbl">/ cómo funciona</span>
+            <h5>por dentro</h5>
+            <ul>
+            <li>Cada agente corre en su <b>propio proceso aislado</b>; Colmena lo arranca, le entrega el contexto y transmite su stdout en streaming.</li>
+            <li>Un agente <b>revisor</b>, distinto al que escribió el código, valida el resultado antes de darlo por bueno.</li>
+            <li>El estado de cada tarea (corriendo, en revisión, lista) vive en el panel central.</li>
+            </ul>
+          </div>
+          <div>
+            <span class="lbl">/ construido con</span>
+            <h5>stack</h5>
+            <ul>
+            <li><b>Rust</b> como núcleo, por control de procesos y memoria.</li>
+            <li><b>Tauri</b> para la app de escritorio nativa y liviana.</li>
+            <li>Tema claro por defecto, pensado para sesiones largas.</li>
+            <li>Módulos <code>validator.rs</code> y <code>reviewer.rs</code> separados.</li>
+            </ul>
+          </div>
+        </div>
+        <a class="drepo" href="https://github.com/Jose-Fernandez-12/colmena" target="_blank" rel="noopener">ver código en github <span>↗</span></a>
+      </div></div>
+    </article>
+    <article class="projItem rv">
+      <div class="proj" role="button" tabindex="0" aria-expanded="false">
+        <span class="idx">002</span>
+        <div>
+          <h3>orquestaflow</h3>
+          <div class="lbl" style="margin-top:8px">typescript · node · react</div>
+        </div>
+        <div>
+          <p>Plataforma visual para encadenar procesos repetitivos en un solo flujo. Los valores se reutilizan entre pasos —autenticas una vez y ese token viaja a las peticiones siguientes— con nodos HTTP, scraping y conexión a SQLite/SQL Server.</p>
+          <div class="tags"><span class="tag hot">activo</span><span class="tag">websockets</span><span class="tag">socket.io</span><span class="tag">sql server</span><span class="tag">grafos dirigidos</span></div>
+        </div>
+        <span class="toggle">+</span>
       </div>
-      <span class="arrow">↗</span>
-    </a>
-
-    <a class="proj rv" href="https://github.com/Jose-Fernandez-12/OrquestaFlow" target="_blank" rel="noopener">
-      <span class="idx">002</span>
-      <div>
-        <h3>orquestaflow</h3>
-        <div class="lbl" style="margin-top:8px">typescript · node · react</div>
+      <div class="detail"><div class="inner">
+        <div class="dcols">
+          <div>
+            <span class="lbl red">/ qué hace</span>
+            <h5>el problema</h5>
+            <ul>
+            <li>Arrastras nodos a un lienzo y los conectas para armar un proceso que antes hacías a mano, paso por paso.</li>
+            <li>El <b>resultado de un nodo queda disponible como variable</b> para todos los siguientes: pides un token una vez y ese token firma las peticiones que vienen.</li>
+            <li>Lo guardas y lo vuelves a ejecutar cuando quieras, o lo dejas corriendo solo con cron.</li>
+            </ul>
+          </div>
+          <div>
+            <span class="lbl">/ cómo funciona</span>
+            <h5>por dentro</h5>
+            <ul>
+            <li>El flujo se compila a un <b>grafo dirigido</b>: los nodos sin dependencias entre sí corren en paralelo, el resto espera su turno.</li>
+            <li>Cada nodo publica su salida a un contexto compartido que los siguientes leen con <code>{{variable}}</code>.</li>
+            <li><b>WebSockets</b> transmiten el progreso nodo por nodo mientras se ejecuta, sin recargar.</li>
+            </ul>
+          </div>
+          <div>
+            <span class="lbl">/ construido con</span>
+            <h5>stack</h5>
+            <ul>
+            <li>Nodos de <b>petición HTTP</b>, <b>web scraping</b> y consulta a <b>SQLite / SQL Server</b>.</li>
+            <li>Transformación de datos y <b>exportación a Excel</b> con color en cabecera.</li>
+            <li>Backend Node + Express, frontend React + TypeScript.</li>
+            <li>Programación de ejecuciones con <b>cron</b>.</li>
+            </ul>
+          </div>
+        </div>
+        <a class="drepo" href="https://github.com/Jose-Fernandez-12/OrquestaFlow" target="_blank" rel="noopener">ver código en github <span>↗</span></a>
+      </div></div>
+    </article>
+    <article class="projItem rv">
+      <div class="proj" role="button" tabindex="0" aria-expanded="false">
+        <span class="idx">003</span>
+        <div>
+          <h3>daily sense</h3>
+          <div class="lbl" style="margin-top:8px">dart · flutter</div>
+        </div>
+        <div>
+          <p>Diario emocional inteligente y privado. Registra estados de ánimo en el tiempo y devuelve patrones legibles, sin mandar nada fuera del dispositivo.</p>
+          <div class="tags"><span class="tag">flutter</span><span class="tag">local-first</span><span class="tag">privacidad</span></div>
+        </div>
+        <span class="toggle">+</span>
       </div>
-      <div>
-        <p>Plataforma visual para encadenar procesos repetitivos en un solo flujo. Los valores se reutilizan entre pasos —autenticas una vez y ese token viaja a las peticiones siguientes— con nodos HTTP, scraping y conexión a SQLite/SQL Server. Ejecución paralela por grafos dirigidos, monitoreo en vivo con WebSockets y programación con cron.</p>
-        <div class="tags"><span class="tag hot">activo</span><span class="tag">websockets</span><span class="tag">socket.io</span><span class="tag">sql server</span><span class="tag">grafos dirigidos</span></div>
+      <div class="detail"><div class="inner">
+        <div class="dcols">
+          <div>
+            <span class="lbl red">/ qué hace</span>
+            <h5>el problema</h5>
+            <ul>
+            <li>Registras cómo te sentiste y qué pasó ese día, en segundos.</li>
+            <li>Con el tiempo muestra patrones: qué días caen, qué se repite antes de una mala racha.</li>
+            <li>Pensado para usarse a diario sin fricción.</li>
+            </ul>
+          </div>
+          <div>
+            <span class="lbl">/ cómo funciona</span>
+            <h5>por dentro</h5>
+            <ul>
+            <li>Toda la información se guarda <b>en el dispositivo</b>; nada viaja a un servidor.</li>
+            <li>El análisis corre local sobre el histórico de entradas.</li>
+            <li>Interfaz de una sola pantalla para que registrar cueste menos que saltárselo.</li>
+            </ul>
+          </div>
+          <div>
+            <span class="lbl">/ construido con</span>
+            <h5>stack</h5>
+            <ul>
+            <li><b>Flutter / Dart</b>, una base para Android e iOS.</li>
+            <li>Persistencia local embebida.</li>
+            <li>Sin cuentas, sin login, sin telemetría.</li>
+            </ul>
+          </div>
+        </div>
+        <a class="drepo" href="https://github.com/Jose-Fernandez-12/daily_sense" target="_blank" rel="noopener">ver código en github <span>↗</span></a>
+      </div></div>
+    </article>
+    <article class="projItem rv">
+      <div class="proj" role="button" tabindex="0" aria-expanded="false">
+        <span class="idx">004</span>
+        <div>
+          <h3>finanzas · gastos</h3>
+          <div class="lbl" style="margin-top:8px">dart · flutter</div>
+        </div>
+        <div>
+          <p>Control de finanzas personales hecho a la medida de mi propio flujo: ingresos, deudas con tarjeta y metas, sin las fricciones de las apps genéricas.</p>
+          <div class="tags"><span class="tag">flutter</span><span class="tag">finanzas</span><span class="tag">uso propio</span></div>
+        </div>
+        <span class="toggle">+</span>
       </div>
-      <span class="arrow">↗</span>
-    </a>
-
-    <a class="proj rv" href="https://github.com/Jose-Fernandez-12/daily_sense" target="_blank" rel="noopener">
-      <span class="idx">003</span>
-      <div>
-        <h3>daily sense</h3>
-        <div class="lbl" style="margin-top:8px">dart · flutter</div>
+      <div class="detail"><div class="inner">
+        <div class="dcols">
+          <div>
+            <span class="lbl red">/ qué hace</span>
+            <h5>el problema</h5>
+            <ul>
+            <li>Registra ingresos y gastos con las categorías que yo uso, no las que trae una app genérica.</li>
+            <li>Hace seguimiento a deudas de tarjeta con sus fechas de corte y pago.</li>
+            <li>Muestra cuánto queda realmente disponible después de lo que ya está comprometido.</li>
+            </ul>
+          </div>
+          <div>
+            <span class="lbl">/ cómo funciona</span>
+            <h5>por dentro</h5>
+            <ul>
+            <li>Modelo de datos construido alrededor del caso real: salario fijo mensual + pagos recurrentes.</li>
+            <li>Cálculo automático de saldo proyectado hasta el siguiente corte.</li>
+            <li>Todo local, sin conectar cuentas bancarias.</li>
+            </ul>
+          </div>
+          <div>
+            <span class="lbl">/ construido con</span>
+            <h5>stack</h5>
+            <ul>
+            <li><b>Flutter / Dart</b>.</li>
+            <li>Almacenamiento local.</li>
+            <li>Proyecto de uso personal, iterado sobre necesidad real.</li>
+            </ul>
+          </div>
+        </div>
+        <a class="drepo" href="https://github.com/Jose-Fernandez-12/Finanzas-Gastos" target="_blank" rel="noopener">ver código en github <span>↗</span></a>
+      </div></div>
+    </article>
+    <article class="projItem rv">
+      <div class="proj" role="button" tabindex="0" aria-expanded="false">
+        <span class="idx">005</span>
+        <div>
+          <h3>task flow</h3>
+          <div class="lbl" style="margin-top:8px">dart · flutter</div>
+        </div>
+        <div>
+          <p>App de tareas minimalista. Un ejercicio de estado limpio, persistencia y cero ceremonia en la interfaz.</p>
+          <div class="tags"><span class="tag">flutter</span><span class="tag">state</span></div>
+        </div>
+        <span class="toggle">+</span>
       </div>
-      <div>
-        <p>Diario emocional inteligente y privado. Registra estados de ánimo en el tiempo y devuelve patrones legibles, sin mandar nada fuera del dispositivo.</p>
-        <div class="tags"><span class="tag">flutter</span><span class="tag">local-first</span><span class="tag">privacidad</span></div>
+      <div class="detail"><div class="inner">
+        <div class="dcols">
+          <div>
+            <span class="lbl red">/ qué hace</span>
+            <h5>el problema</h5>
+            <ul>
+            <li>Crear, completar y borrar tareas. Nada más.</li>
+            <li>Las tareas sobreviven al cierre de la app.</li>
+            </ul>
+          </div>
+          <div>
+            <span class="lbl">/ cómo funciona</span>
+            <h5>por dentro</h5>
+            <ul>
+            <li>Manejo de estado explícito y predecible, sin librerías pesadas.</li>
+            <li>Persistencia local en cada cambio.</li>
+            </ul>
+          </div>
+          <div>
+            <span class="lbl">/ construido con</span>
+            <h5>stack</h5>
+            <ul>
+            <li><b>Flutter / Dart</b>.</li>
+            <li>Ejercicio deliberado de alcance mínimo y código legible.</li>
+            </ul>
+          </div>
+        </div>
+        <a class="drepo" href="https://github.com/Jose-Fernandez-12/Task_Flow" target="_blank" rel="noopener">ver código en github <span>↗</span></a>
+      </div></div>
+    </article>
+    <article class="projItem rv">
+      <div class="proj" role="button" tabindex="0" aria-expanded="false">
+        <span class="idx">006</span>
+        <div>
+          <h3>comics geek — api</h3>
+          <div class="lbl" style="margin-top:8px">ruby on rails · postgresql</div>
+        </div>
+        <div>
+          <p>API REST construida con Rails y PostgreSQL. Primeros pasos serios con el stack que después usaría en producción: modelos, asociaciones y pruebas.</p>
+          <div class="tags"><span class="tag">rails</span><span class="tag">postgres</span><span class="tag">api rest</span></div>
+        </div>
+        <span class="toggle">+</span>
       </div>
-      <span class="arrow">↗</span>
-    </a>
-
-    <a class="proj rv" href="https://github.com/Jose-Fernandez-12/Finanzas-Gastos" target="_blank" rel="noopener">
-      <span class="idx">004</span>
-      <div>
-        <h3>finanzas · gastos</h3>
-        <div class="lbl" style="margin-top:8px">dart · flutter</div>
-      </div>
-      <div>
-        <p>Control de finanzas personales hecho a la medida de mi propio flujo: ingresos, deudas con tarjeta y metas, sin las fricciones de las apps genéricas.</p>
-        <div class="tags"><span class="tag">flutter</span><span class="tag">finanzas</span><span class="tag">uso propio</span></div>
-      </div>
-      <span class="arrow">↗</span>
-    </a>
-
-    <a class="proj rv" href="https://github.com/Jose-Fernandez-12/Task_Flow" target="_blank" rel="noopener">
-      <span class="idx">005</span>
-      <div>
-        <h3>task flow</h3>
-        <div class="lbl" style="margin-top:8px">dart · flutter</div>
-      </div>
-      <div>
-        <p>App de tareas minimalista. Un ejercicio de estado limpio, persistencia y cero ceremonia en la interfaz.</p>
-        <div class="tags"><span class="tag">flutter</span><span class="tag">state</span></div>
-      </div>
-      <span class="arrow">↗</span>
-    </a>
-
-    <a class="proj rv" href="https://github.com/Jose-Fernandez-12/comics_geek_backend" target="_blank" rel="noopener">
-      <span class="idx">006</span>
-      <div>
-        <h3>comics geek — api</h3>
-        <div class="lbl" style="margin-top:8px">ruby on rails · postgresql</div>
-      </div>
-      <div>
-        <p>API REST construida con Rails y PostgreSQL. Primeros pasos serios con el stack que después usaría en producción: modelos, asociaciones y pruebas.</p>
-        <div class="tags"><span class="tag">rails</span><span class="tag">postgres</span><span class="tag">api rest</span></div>
-      </div>
-      <span class="arrow">↗</span>
-    </a>
+      <div class="detail"><div class="inner">
+        <div class="dcols">
+          <div>
+            <span class="lbl red">/ qué hace</span>
+            <h5>el problema</h5>
+            <ul>
+            <li>API REST para un catálogo de cómics: colecciones, autores y ejemplares.</li>
+            <li>Endpoints CRUD completos consumibles desde cualquier frontend.</li>
+            </ul>
+          </div>
+          <div>
+            <span class="lbl">/ cómo funciona</span>
+            <h5>por dentro</h5>
+            <ul>
+            <li>Modelos de Rails con asociaciones y validaciones a nivel de dominio.</li>
+            <li>Respuestas JSON serializadas y versionadas.</li>
+            <li>Esquema relacional normalizado en PostgreSQL.</li>
+            </ul>
+          </div>
+          <div>
+            <span class="lbl">/ construido con</span>
+            <h5>stack</h5>
+            <ul>
+            <li><b>Ruby on Rails</b> + <b>PostgreSQL</b>.</li>
+            <li>Migraciones y seeds versionados.</li>
+            <li>Base del stack que luego trabajé profesionalmente en Koombea.</li>
+            </ul>
+          </div>
+        </div>
+        <a class="drepo" href="https://github.com/Jose-Fernandez-12/comics_geek_backend" target="_blank" rel="noopener">ver código en github <span>↗</span></a>
+      </div></div>
+    </article>
   </div>
 </section>
 
@@ -507,6 +724,19 @@ const io = new IntersectionObserver(entries=>{
   });
 },{threshold:.12, rootMargin:'0px 0px -8% 0px'});
 document.querySelectorAll('.rv').forEach((el,i)=>{ el.style.transitionDelay = (i%6)*45+'ms'; io.observe(el); });
+
+// project accordions
+document.querySelectorAll('.projItem').forEach(item=>{
+  const head = item.querySelector('.proj');
+  const open = () => {
+    const was = item.classList.contains('open');
+    document.querySelectorAll('.projItem.open').forEach(o=>{ if(o!==item){o.classList.remove('open'); o.querySelector('.proj').setAttribute('aria-expanded','false');} });
+    item.classList.toggle('open', !was);
+    head.setAttribute('aria-expanded', String(!was));
+  };
+  head.addEventListener('click', open);
+  head.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(); } });
+});
 
 // scramble headline on load
 const CH = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ#%&/0123456789';
