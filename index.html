@@ -242,7 +242,7 @@ footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;p
     <div class="heroGrid">
       <div>
         <div class="lbl">/ 00 — perfil</div>
-        <p class="lede">Desarrollador <b>backend</b>. Construyo APIs REST con <b>Ruby on Rails</b> y <b>Node/Express</b>, automatizo procesos con <b>Python</b> y diseño sistemas que mueven datos entre máquinas sin que nadie tenga que mirarlos. Pruebas con RSpec, SQL pesado y arquitecturas que aguantan.</p>
+        <p class="lede">Desarrollador backend. Llevo cuatro años escribiendo APIs REST con Ruby on Rails y Node, pruebas con RSpec y consultas SQL sobre bases que ya están en producción, donde equivocarse cuesta. Lo que más me gusta es tomar un proceso que alguien lleva meses haciendo a mano y dejarlo andando solo.</p>
         <div class="statrow">
           <div><b>4+</b><span class="lbl">años en código</span></div>
           <div><b>7</b><span class="lbl">repos públicos</span></div>
@@ -251,7 +251,7 @@ footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;p
       </div>
       <div class="heroRed">
         <div class="lbl">/ 01 — señal actual</div>
-        <p class="lede" style="color:#fff">Analista de Soporte &amp; Desarrollo en <b>Consware</b> desde marzo 2025. En paralelo desarrollo <b>OrquestaFlow</b>: convierte procesos repetitivos en un solo flujo donde el resultado de un paso alimenta al siguiente — pides un token y ese token firma las peticiones que vienen, sin copiar y pegar nada a mano. <b>Colmena</b> lleva esa misma lógica a los agentes de IA.</p>
+        <p class="lede" style="color:#fff">En Consware llevo desde marzo de 2025 entre consultas SQL pesadas y scripts de Python para lo que nadie quiere hacer dos veces. De ahí salió OrquestaFlow: me cansé de repetir la misma cadena a mano (autenticarme, copiar el token, pegarlo en la petición siguiente, exportar). Ahora es un flujo que corre solo. Colmena es esa misma idea, pero aplicada a agentes de IA.</p>
         <div class="lbl" style="margin-top:18px">/ estudiando</div>
         <div class="disp" style="font-size:clamp(20px,2.6vw,34px);color:#fff;margin-top:4px">ingeniería — ibero</div>
       </div>
@@ -280,7 +280,7 @@ footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;p
           <div class="lbl" style="margin-top:8px">rust · tauri · desktop</div>
         </div>
         <div>
-          <p>App de escritorio para orquestar muchos agentes de IA a la vez (Claude Code, Hermes, Antigravity). Un panel, varios cerebros trabajando en paralelo sobre el mismo repositorio.</p>
+          <p>App de escritorio para correr varios agentes de IA a la vez sobre el mismo repositorio (Claude Code, Hermes, Antigravity), sin tener seis terminales abiertas al tiempo.</p>
           <div class="tags"><span class="tag hot">en construcción</span><span class="tag">rust</span><span class="tag">agentes ia</span><span class="tag">multi-proceso</span></div>
         </div>
         <span class="toggle">+</span>
@@ -289,30 +289,30 @@ footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;p
         <div class="dcols">
           <div>
             <span class="lbl red">/ qué hace</span>
-            <h5>el problema</h5>
+            <h5>qué resuelve</h5>
             <ul>
-            <li>Abres un repositorio y lanzas varios agentes de IA sobre él <b>al mismo tiempo</b>, cada uno con su propia tarea.</li>
-            <li>Ves la salida de todos en vivo desde una sola ventana, sin saltar entre terminales.</li>
-            <li>Soporta Claude Code, Hermes y Antigravity bajo la misma interfaz.</li>
+            <li>Abro un repositorio y lanzo varios agentes sobre él al mismo tiempo, cada uno con su tarea.</li>
+            <li>Veo lo que escriben todos desde una ventana, en vez de ir saltando entre terminales y perder el hilo.</li>
+            <li>Funciona con Claude Code, Hermes y Antigravity sin cambiar de interfaz.</li>
             </ul>
           </div>
           <div>
             <span class="lbl">/ cómo funciona</span>
             <h5>por dentro</h5>
             <ul>
-            <li>Cada agente corre en su <b>propio proceso aislado</b>; Colmena lo arranca, le entrega el contexto y transmite su stdout en streaming.</li>
-            <li>Un agente <b>revisor</b>, distinto al que escribió el código, valida el resultado antes de darlo por bueno.</li>
-            <li>El estado de cada tarea (corriendo, en revisión, lista) vive en el panel central.</li>
+            <li>Cada agente vive en su propio proceso. Colmena lo arranca, le pasa el contexto y transmite lo que va escribiendo en tiempo real.</li>
+            <li>El agente que revisa nunca es el que escribió el código. Cuando un modelo se revisa a sí mismo se aprueba casi todo.</li>
+            <li>El panel central lleva el estado de cada tarea: corriendo, en revisión o lista.</li>
             </ul>
           </div>
           <div>
             <span class="lbl">/ construido con</span>
             <h5>stack</h5>
             <ul>
-            <li><b>Rust</b> como núcleo, por control de procesos y memoria.</li>
-            <li><b>Tauri</b> para la app de escritorio nativa y liviana.</li>
-            <li>Tema claro por defecto, pensado para sesiones largas.</li>
-            <li>Módulos <code>validator.rs</code> y <code>reviewer.rs</code> separados.</li>
+            <li>Rust en el núcleo, porque necesitaba control fino sobre los procesos.</li>
+            <li>Tauri para que la app pese megas y no gigas.</li>
+            <li><code>validator.rs</code> y <code>reviewer.rs</code> van por separado, cada uno con su responsabilidad.</li>
+            <li>Tema claro por defecto. Paso demasiadas horas ahí dentro.</li>
             </ul>
           </div>
         </div>
@@ -327,7 +327,7 @@ footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;p
           <div class="lbl" style="margin-top:8px">typescript · node · react</div>
         </div>
         <div>
-          <p>Plataforma visual para encadenar procesos repetitivos en un solo flujo. Los valores se reutilizan entre pasos —autenticas una vez y ese token viaja a las peticiones siguientes— con nodos HTTP, scraping y conexión a SQLite/SQL Server.</p>
+          <p>Encadena procesos repetitivos en un solo flujo visual. La salida de un nodo queda disponible para los que siguen, así que te autenticas una vez y ese token acompaña a las peticiones posteriores. Trae nodos HTTP, scraping y conexión a SQLite y SQL Server.</p>
           <div class="tags"><span class="tag hot">activo</span><span class="tag">websockets</span><span class="tag">socket.io</span><span class="tag">sql server</span><span class="tag">grafos dirigidos</span></div>
         </div>
         <span class="toggle">+</span>
@@ -336,30 +336,30 @@ footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;p
         <div class="dcols">
           <div>
             <span class="lbl red">/ qué hace</span>
-            <h5>el problema</h5>
+            <h5>qué resuelve</h5>
             <ul>
-            <li>Arrastras nodos a un lienzo y los conectas para armar un proceso que antes hacías a mano, paso por paso.</li>
-            <li>El <b>resultado de un nodo queda disponible como variable</b> para todos los siguientes: pides un token una vez y ese token firma las peticiones que vienen.</li>
-            <li>Lo guardas y lo vuelves a ejecutar cuando quieras, o lo dejas corriendo solo con cron.</li>
+            <li>Armo el proceso arrastrando nodos en un lienzo, en lugar de repetir los mismos pasos cada vez que alguien pide el reporte.</li>
+            <li>El resultado de un nodo queda disponible para los que siguen. Pido el token una vez y las peticiones posteriores ya lo llevan.</li>
+            <li>Lo guardo, lo vuelvo a correr cuando quiera o lo dejo programado para que se ejecute sin mí.</li>
             </ul>
           </div>
           <div>
             <span class="lbl">/ cómo funciona</span>
             <h5>por dentro</h5>
             <ul>
-            <li>El flujo se compila a un <b>grafo dirigido</b>: los nodos sin dependencias entre sí corren en paralelo, el resto espera su turno.</li>
-            <li>Cada nodo publica su salida a un contexto compartido que los siguientes leen con <code>{{variable}}</code>.</li>
-            <li><b>WebSockets</b> transmiten el progreso nodo por nodo mientras se ejecuta, sin recargar.</li>
+            <li>El flujo se compila a un grafo dirigido. Lo que no depende de nadie arranca en paralelo y el resto espera su turno.</li>
+            <li>Cada nodo publica su resultado en un contexto compartido que los siguientes leen con <code>{{variable}}</code>.</li>
+            <li>El progreso viaja por WebSockets, así veo en qué nodo va sin recargar la página.</li>
             </ul>
           </div>
           <div>
             <span class="lbl">/ construido con</span>
             <h5>stack</h5>
             <ul>
-            <li>Nodos de <b>petición HTTP</b>, <b>web scraping</b> y consulta a <b>SQLite / SQL Server</b>.</li>
-            <li>Transformación de datos y <b>exportación a Excel</b> con color en cabecera.</li>
-            <li>Backend Node + Express, frontend React + TypeScript.</li>
-            <li>Programación de ejecuciones con <b>cron</b>.</li>
+            <li>Nodos de petición HTTP, scraping y consultas a SQLite o SQL Server.</li>
+            <li>Transformación de datos y exportación a Excel, con color en la cabecera.</li>
+            <li>Node y Express atrás, React con TypeScript adelante.</li>
+            <li>Cron para los flujos que deben repetirse sin que nadie los dispare.</li>
             </ul>
           </div>
         </div>
@@ -383,29 +383,29 @@ footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;p
         <div class="dcols">
           <div>
             <span class="lbl red">/ qué hace</span>
-            <h5>el problema</h5>
+            <h5>qué resuelve</h5>
             <ul>
-            <li>Registras cómo te sentiste y qué pasó ese día, en segundos.</li>
-            <li>Con el tiempo muestra patrones: qué días caen, qué se repite antes de una mala racha.</li>
-            <li>Pensado para usarse a diario sin fricción.</li>
+            <li>Anotas cómo te sentiste y qué pasó ese día. Toma segundos.</li>
+            <li>Con el tiempo aparecen los patrones: qué días caen y qué se repite antes de una mala racha.</li>
+            <li>Hecho para usarse todos los días, que es justo donde fallan las apps de diario.</li>
             </ul>
           </div>
           <div>
             <span class="lbl">/ cómo funciona</span>
             <h5>por dentro</h5>
             <ul>
-            <li>Toda la información se guarda <b>en el dispositivo</b>; nada viaja a un servidor.</li>
+            <li>Todo se guarda en el dispositivo. Nada sale hacia un servidor.</li>
             <li>El análisis corre local sobre el histórico de entradas.</li>
-            <li>Interfaz de una sola pantalla para que registrar cueste menos que saltárselo.</li>
+            <li>Una sola pantalla para registrar, porque si cuesta más que saltárselo nadie lo usa.</li>
             </ul>
           </div>
           <div>
             <span class="lbl">/ construido con</span>
             <h5>stack</h5>
             <ul>
-            <li><b>Flutter / Dart</b>, una base para Android e iOS.</li>
+            <li>Flutter y Dart, una sola base para Android e iOS.</li>
             <li>Persistencia local embebida.</li>
-            <li>Sin cuentas, sin login, sin telemetría.</li>
+            <li>No pide cuenta ni envía telemetría.</li>
             </ul>
           </div>
         </div>
@@ -429,29 +429,29 @@ footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;p
         <div class="dcols">
           <div>
             <span class="lbl red">/ qué hace</span>
-            <h5>el problema</h5>
+            <h5>qué resuelve</h5>
             <ul>
-            <li>Registra ingresos y gastos con las categorías que yo uso, no las que trae una app genérica.</li>
-            <li>Hace seguimiento a deudas de tarjeta con sus fechas de corte y pago.</li>
-            <li>Muestra cuánto queda realmente disponible después de lo que ya está comprometido.</li>
+            <li>Registra ingresos y gastos con mis categorías, no con las que trae una app genérica.</li>
+            <li>Sigue las deudas de tarjeta con sus fechas de corte y de pago.</li>
+            <li>Me dice cuánto queda disponible de verdad, después de lo que ya está comprometido.</li>
             </ul>
           </div>
           <div>
             <span class="lbl">/ cómo funciona</span>
             <h5>por dentro</h5>
             <ul>
-            <li>Modelo de datos construido alrededor del caso real: salario fijo mensual + pagos recurrentes.</li>
-            <li>Cálculo automático de saldo proyectado hasta el siguiente corte.</li>
-            <li>Todo local, sin conectar cuentas bancarias.</li>
+            <li>El modelo de datos está armado alrededor del caso real: salario fijo mensual y pagos que se repiten.</li>
+            <li>Calcula solo el saldo proyectado hasta el siguiente corte.</li>
+            <li>Todo local. No conecta cuentas bancarias.</li>
             </ul>
           </div>
           <div>
             <span class="lbl">/ construido con</span>
             <h5>stack</h5>
             <ul>
-            <li><b>Flutter / Dart</b>.</li>
+            <li>Flutter y Dart.</li>
             <li>Almacenamiento local.</li>
-            <li>Proyecto de uso personal, iterado sobre necesidad real.</li>
+            <li>Lo uso yo, así que cambia cada vez que algo me estorba.</li>
             </ul>
           </div>
         </div>
@@ -475,26 +475,26 @@ footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;p
         <div class="dcols">
           <div>
             <span class="lbl red">/ qué hace</span>
-            <h5>el problema</h5>
+            <h5>qué resuelve</h5>
             <ul>
-            <li>Crear, completar y borrar tareas. Nada más.</li>
-            <li>Las tareas sobreviven al cierre de la app.</li>
+            <li>Crear, completar y borrar tareas. No hace nada más, a propósito.</li>
+            <li>Las tareas siguen ahí cuando cierras la app.</li>
             </ul>
           </div>
           <div>
             <span class="lbl">/ cómo funciona</span>
             <h5>por dentro</h5>
             <ul>
-            <li>Manejo de estado explícito y predecible, sin librerías pesadas.</li>
-            <li>Persistencia local en cada cambio.</li>
+            <li>Manejo de estado explícito, sin meter librerías pesadas para algo de este tamaño.</li>
+            <li>Guarda en local con cada cambio.</li>
             </ul>
           </div>
           <div>
             <span class="lbl">/ construido con</span>
             <h5>stack</h5>
             <ul>
-            <li><b>Flutter / Dart</b>.</li>
-            <li>Ejercicio deliberado de alcance mínimo y código legible.</li>
+            <li>Flutter y Dart.</li>
+            <li>Un ejercicio para practicar alcance mínimo y código que se entienda al releerlo.</li>
             </ul>
           </div>
         </div>
@@ -518,17 +518,17 @@ footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;p
         <div class="dcols">
           <div>
             <span class="lbl red">/ qué hace</span>
-            <h5>el problema</h5>
+            <h5>qué resuelve</h5>
             <ul>
-            <li>API REST para un catálogo de cómics: colecciones, autores y ejemplares.</li>
-            <li>Endpoints CRUD completos consumibles desde cualquier frontend.</li>
+            <li>API REST para un catálogo de cómics con colecciones, autores y ejemplares.</li>
+            <li>Endpoints CRUD que cualquier frontend puede consumir.</li>
             </ul>
           </div>
           <div>
             <span class="lbl">/ cómo funciona</span>
             <h5>por dentro</h5>
             <ul>
-            <li>Modelos de Rails con asociaciones y validaciones a nivel de dominio.</li>
+            <li>Modelos de Rails con asociaciones y validaciones en el dominio, no en el controlador.</li>
             <li>Respuestas JSON serializadas y versionadas.</li>
             <li>Esquema relacional normalizado en PostgreSQL.</li>
             </ul>
@@ -537,9 +537,9 @@ footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;p
             <span class="lbl">/ construido con</span>
             <h5>stack</h5>
             <ul>
-            <li><b>Ruby on Rails</b> + <b>PostgreSQL</b>.</li>
+            <li>Ruby on Rails y PostgreSQL.</li>
             <li>Migraciones y seeds versionados.</li>
-            <li>Base del stack que luego trabajé profesionalmente en Koombea.</li>
+            <li>Aquí aprendí el stack con el que después trabajé en Koombea.</li>
             </ul>
           </div>
         </div>
