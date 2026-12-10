@@ -13,6 +13,8 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const link = (href, text) => `<a href="${href}" target="_blank" rel="noopener">${text}</a>`;
   const t = (es, en) => EN ? en : es;
+  // filas clave/valor: el valor se ajusta en su columna, así no se rompe en pantallas estrechas
+  const kv = rows => `<div class="eg-kv">${rows.map(([k, v]) => `<span class="eg-k">${k}</span><span>${String(v).replace(/ · /g, '\u00a0· ')}</span>`).join('')}</div>`;
 
   const PROJECTS = [
     ['colmena', 'rust · tauri', t('varios agentes de IA sobre un mismo repo', 'several AI agents on one repo'), 'colmena'],
@@ -24,25 +26,16 @@
   ];
 
   const COMMANDS = {
-    help: () => t(
-`comandos disponibles:
-  <b>whoami</b>            quién soy
-  <b>ls proyectos</b>      lo que he construido
-  <b>stack</b>             con qué trabajo
-  <b>cat gym.txt</b>       lo que hago fuera del código
-  <b>run orquestaflow</b>  ejecuta un flujo de ejemplo
-  <b>contacto</b>          cómo encontrarme
-  <b>sudo contratar</b>    ya sabes
-  <b>clear</b> · <b>exit</b>`,
-`available commands:
-  <b>whoami</b>            who I am
-  <b>ls projects</b>       what I've built
-  <b>stack</b>             what I work with
-  <b>cat gym.txt</b>       what I do off the clock
-  <b>run orquestaflow</b>  runs a sample flow
-  <b>contact</b>           where to find me
-  <b>sudo hire</b>         you know
-  <b>clear</b> · <b>exit</b>`),
+    help: () => (t('comandos disponibles:', 'available commands:') + kv([
+      ['<b>whoami</b>', t('quién soy', 'who I am')],
+      [t('<b>ls proyectos</b>', '<b>ls projects</b>'), t('lo que he construido', "what I've built")],
+      ['<b>stack</b>', t('con qué trabajo', 'what I work with')],
+      ['<b>cat gym.txt</b>', t('lo que hago fuera del código', 'what I do off the clock')],
+      ['<b>run orquestaflow</b>', t('ejecuta un flujo de ejemplo', 'runs a sample flow')],
+      [t('<b>contacto</b>', '<b>contact</b>'), t('cómo encontrarme', 'where to find me')],
+      [t('<b>sudo contratar</b>', '<b>sudo hire</b>'), t('ya sabes', 'you know')],
+      ['<b>clear</b> · <b>exit</b>', t('limpiar · cerrar', 'clear · close')],
+    ])),
 
     whoami: () => t(
 `jose fernandez — backend developer, barranquilla, colombia
@@ -55,16 +48,19 @@ always learning something.`),
     ls: (args) => {
       if (args[0] && !['proyectos', 'projects', '-la', '-l'].includes(args[0]))
         return t(`ls: ${esc(args[0])}: no existe ese directorio`, `ls: ${esc(args[0])}: no such directory`);
-      return PROJECTS.map(([n, s, d, repo]) =>
-        `${link(`${GH}/${repo}`, n)}${' '.repeat(14 - n.length)}<span class="eg-dim">${s.padEnd(20)}</span>${d}`).join('\n');
+      return kv(PROJECTS.map(([n, s, d, repo]) =>
+        [link(`${GH}/${repo}`, n), `${d} <span class="eg-dim">· ${s}</span>`]));
     },
 
-    stack: () =>
-`ruby · rails · rspec       python
-node · express · react     typescript
-rust · tauri               dart · flutter
-sql server · postgresql    mysql · sqlite · mongodb
-docker · git · ci/cd       websockets · socket.io`,
+    stack: () => kv([
+      [t('lenguajes', 'languages'), 'ruby · python · typescript · rust · dart · java'],
+      ['backend', 'rails · node · express · rest · graphql'],
+      [t('front / app', 'front / app'), 'react · flutter · tauri'],
+      [t('datos', 'data'), 'sql server · postgresql · mysql · sqlite · mongodb'],
+      [t('tiempo real', 'real time'), 'websockets · socket.io'],
+      ['testing', 'rspec · jest'],
+      ['devops', 'docker · git · ci/cd'],
+    ]),
 
     cat: (args) => {
       const f = (args[0] || '').toLowerCase();
@@ -83,10 +79,11 @@ when I close the laptop, I head to the gym: it's how I switch off.`);
       return runFlow();
     },
 
-    contacto: () =>
-`email     <a href="mailto:${EMAIL}">${EMAIL}</a>
-github    ${link(GH, 'github.com/Jose-Fernandez-12')}
-linkedin  ${link(LI, 'linkedin.com/in/jose-fernandez-llanos')}`,
+    contacto: () => kv([
+      ['email', `<a href="mailto:${EMAIL}">${EMAIL}</a>`],
+      ['github', link(GH, 'github.com/Jose-Fernandez-12')],
+      ['linkedin', link(LI, 'linkedin.com/in/jose-fernandez-llanos')],
+    ]),
 
     sudo: (args) => {
       const w = (args[0] || '').toLowerCase();
@@ -130,6 +127,9 @@ opening your mail client. thanks for making it this far.`);
 #eg .eg-out a{color:#e8e6e1;text-decoration:underline;text-decoration-color:var(--red,#ff2a14);text-underline-offset:3px}
 #eg .eg-out a:hover{color:var(--red,#ff2a14)}
 #eg .eg-red{color:var(--red,#ff2a14)}
+#eg .eg-kv{display:grid;grid-template-columns:max-content 1fr;gap:2px 18px;padding:2px 0 2px 2ch}
+#eg .eg-k{color:#8d8a84}
+#eg .eg-k b,#eg .eg-k a{color:#e8e6e1}
 #eg .eg-dim{color:#8d8a84}
 #eg .eg-line{display:flex;gap:8px;align-items:center;padding:8px 14px 12px}
 #eg .eg-ps{color:var(--red,#ff2a14);white-space:nowrap}
@@ -138,7 +138,7 @@ opening your mail client. thanks for making it this far.`);
 #eg .eg-chips{display:none;flex-wrap:wrap;gap:6px;padding:10px 14px 2px;border-top:1px solid #2a2a2a}
 #eg .eg-chips button{background:none;border:1px solid #444;color:#e8e6e1;font:inherit;font-size:12px;padding:5px 9px;cursor:pointer}
 #eg .eg-chips button:active{background:var(--red,#ff2a14);border-color:var(--red,#ff2a14)}
-#eg.mob{top:0;bottom:auto;height:100vh;border-top:0;box-shadow:none;font-size:12px}
+#eg.mob{top:0;bottom:0;height:auto;border-top:0;box-shadow:none;font-size:12px}
 #eg.mob .eg-chips{display:flex}
 #eg.mob input{font-size:16px}
 @media(prefers-reduced-motion:reduce){#eg{transition:none}}
@@ -245,8 +245,15 @@ header .sig{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none
   const vv = window.visualViewport;
   function fit() {
     if (!mobile) return;
-    box.style.top = (vv ? vv.offsetTop : 0) + 'px';
-    box.style.height = (vv ? vv.height : innerHeight) + 'px';
+    // Android (interactive-widget=resizes-content): el teclado ya encoge la ventana,
+    // y top:0/bottom:0 basta. iOS: el teclado tapa la página y hay que seguir al visualViewport.
+    if (vv && innerHeight - vv.height > 1) {
+      box.style.top = vv.offsetTop + 'px';
+      box.style.bottom = 'auto';
+      box.style.height = vv.height + 'px';
+    } else {
+      box.style.top = ''; box.style.bottom = ''; box.style.height = '';
+    }
     out.scrollTop = out.scrollHeight;
   }
   const chips = box.querySelector('.eg-chips');
@@ -268,7 +275,8 @@ header .sig{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none
       document.documentElement.style.overflow = 'hidden';
       fit();
       if (vv) { vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit); }
-    } else { box.style.top = ''; box.style.height = ''; }
+      addEventListener('resize', fit);
+    } else { box.style.top = ''; box.style.bottom = ''; box.style.height = ''; }
     box.hidden = false;
     requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add('on')));
     if (!greeted) {
@@ -288,6 +296,7 @@ header .sig{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none
     if (mobile) {
       document.documentElement.style.overflow = '';
       if (vv) { vv.removeEventListener('resize', fit); vv.removeEventListener('scroll', fit); }
+      removeEventListener('resize', fit);
     }
     setTimeout(() => { box.hidden = true; }, REDUCED ? 0 : 320);
     if (lastFocus && lastFocus.focus) lastFocus.focus();
