@@ -142,6 +142,7 @@ opening your mail client. thanks for making it this far.`);
 #eg.mob .eg-chips{display:flex}
 #eg.mob input{font-size:16px}
 @media(prefers-reduced-motion:reduce){#eg{transition:none}}
+header .sig{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .eg-hint{opacity:.55;cursor:pointer;background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;padding:0}
 .eg-hint:hover{opacity:1;color:var(--red,#ff2a14)}`;
   document.head.appendChild(css);
@@ -310,6 +311,7 @@ opening your mail client. thanks for making it this far.`);
   if (sig) {
     let taps = 0, timer;
     sig.style.cursor = 'pointer';
+    sig.addEventListener('dblclick', e => e.preventDefault());
     sig.addEventListener('click', () => {
       taps++; clearTimeout(timer);
       timer = setTimeout(() => { taps = 0; }, 1500);
