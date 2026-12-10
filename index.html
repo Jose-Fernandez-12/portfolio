@@ -5,6 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>JOSE FERNANDEZ — BACKEND Y AUTOMATIZACIÓN</title>
 <meta name="description" content="Jose Fernandez, desarrollador backend en Barranquilla. Automatizo procesos repetitivos, persigo bugs hasta la causa raíz y construyo mis propias herramientas: OrquestaFlow y Colmena." />
+<link rel="icon" type="image/png" href="favicon.png" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<meta name="theme-color" content="#ff2a14" />
+<link rel="canonical" href="https://jose-fernandez-12.github.io/portfolio/" />
+<link rel="alternate" hreflang="es" href="https://jose-fernandez-12.github.io/portfolio/" />
+<link rel="alternate" hreflang="en" href="https://jose-fernandez-12.github.io/portfolio/en/" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="es_CO" />
+<meta property="og:url" content="https://jose-fernandez-12.github.io/portfolio/" />
+<meta property="og:title" content="Jose Fernandez — Backend y automatización" />
+<meta property="og:description" content="Jose Fernandez, desarrollador backend en Barranquilla. Automatizo procesos repetitivos, persigo bugs hasta la causa raíz y construyo mis propias herramientas: OrquestaFlow y Colmena." />
+<meta property="og:image" content="https://jose-fernandez-12.github.io/portfolio/media/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Jose Fernandez — backend / automatización" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Jose Fernandez — Backend y automatización" />
+<meta name="twitter:description" content="Jose Fernandez, desarrollador backend en Barranquilla. Automatizo procesos repetitivos, persigo bugs hasta la causa raíz y construyo mis propias herramientas: OrquestaFlow y Colmena." />
+<meta name="twitter:image" content="https://jose-fernandez-12.github.io/portfolio/media/og-image.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
@@ -66,6 +85,9 @@ header{position:fixed;top:0;left:0;right:0;z-index:9000;background:rgba(232,230,
 .bar nav a{font-size:10px;letter-spacing:.16em;text-transform:uppercase;position:relative;padding-bottom:2px}
 .bar nav a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--red);transition:width .25s ease}
 .bar nav a:hover::after,.bar nav a.on::after{width:100%}
+.barR{display:flex;align-items:center;gap:14px}
+.bar .lang{font-size:10px;letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--ink);padding:1px 6px;transition:background .2s,color .2s}
+.bar .lang:hover{background:var(--red);border-color:var(--red);color:#fff}
 .bar .sig{font-size:10px;letter-spacing:.16em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
 .dot{width:7px;height:7px;background:var(--red);border-radius:50%;animation:pulse 1.6s infinite}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.25;transform:scale(.7)}}
@@ -76,10 +98,22 @@ header{position:fixed;top:0;left:0;right:0;z-index:9000;background:rgba(232,230,
   .bar nav{gap:12px}
   .bar nav a{font-size:9.5px;letter-spacing:.1em}
 }
+/* legibilidad en móvil: etiquetas pequeñas un poco más grandes */
+@media(max-width:700px){
+  .lbl,.secHead .n{font-size:11px;letter-spacing:.12em}
+  .tag{font-size:10.5px;letter-spacing:.06em}
+  .stack small,.dcols li{font-size:12.5px}
+  .proj p{font-size:13px}
+  .dmediaCap{font-size:10.5px!important;letter-spacing:.1em}
+  footer{font-size:11px;letter-spacing:.1em}
+  .links a{font-size:12px}
+}
 @media(max-width:420px){
   body{font-size:12px}
   .bar nav{gap:9px}
-  .bar nav a{font-size:9px;letter-spacing:.06em}
+  .bar nav a{font-size:10px;letter-spacing:.04em}
+  .bar .lang{font-size:10px;letter-spacing:.06em;padding:1px 4px}
+  .barR{gap:0}
   .metaline{gap:3px 16px}
   .lede{font-size:13px!important;line-height:1.55}
   .statrow b{font-size:26px}
@@ -178,6 +212,23 @@ section{border-bottom:1px solid var(--ink);position:relative}
   .proj p{max-width:none}
 }
 
+/* ---------- otros proyectos ---------- */
+.others{padding:20px 0 24px}
+.others > .lbl{margin-bottom:6px}
+.other{display:grid;grid-template-columns:minmax(170px,1.1fr) 1fr 2fr 28px;gap:14px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line);transition:background .2s,color .2s,padding .2s}
+.other b{font-family:"Archivo";font-variation-settings:"wdth" 115,"wght" 700;text-transform:lowercase;font-size:clamp(17px,1.8vw,22px);letter-spacing:-.01em;line-height:1}
+.other .desc{font-size:12.5px;opacity:.85}
+.other .go{justify-self:end;font-family:"Archivo";font-size:20px;line-height:1;transition:color .2s}
+.other:hover{background:var(--ink);color:var(--bone);padding-left:12px;padding-right:12px}
+.other:hover .lbl{color:rgba(232,230,225,.6)}
+.other:hover .go{color:var(--red)}
+@media(max-width:800px){
+  .other{grid-template-columns:1fr 24px;gap:6px 10px}
+  .other .go{grid-column:2;grid-row:1}
+  .other .lbl,.other .desc{grid-column:1/-1}
+  .other .desc{font-size:13px}
+}
+
 /* ---------- now / status ---------- */
 .nowGrid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
 @media(max-width:900px){.nowGrid{grid-template-columns:1fr}}
@@ -185,8 +236,6 @@ section{border-bottom:1px solid var(--ink);position:relative}
 .nowGrid > div:last-child{border-right:0}
 @media(max-width:900px){.nowGrid > div{border-right:0;border-bottom:1px solid var(--line)}}
 .nowGrid h4{font-family:"Archivo";font-variation-settings:"wdth" 118,"wght" 700;text-transform:lowercase;font-size:clamp(19px,2.3vw,28px);margin:10px 0 6px;line-height:.95;letter-spacing:-.02em}
-.barline{height:6px;background:var(--bone-2);border:1px solid var(--line);margin-top:12px;position:relative;overflow:hidden}
-.barline i{position:absolute;inset:0 auto 0 0;background:var(--red);width:0;transition:width 1.1s cubic-bezier(.2,.7,.3,1)}
 
 /* ---------- about ---------- */
 .aboutGrid{grid-template-columns:repeat(4,1fr)}
@@ -237,7 +286,7 @@ footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;p
       <a href="#exp">exp</a>
       <a href="#contact">contact</a>
     </nav>
-    <div class="sig" id="clock">--:--:-- COT</div>
+    <div class="barR"><div class="sig" id="clock">--:--:-- COT</div><a class="lang" href="en/index.html" hreflang="en" lang="en" title="Read in English">en</a></div>
   </div>
 </header>
 
@@ -261,8 +310,8 @@ footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;p
         <p class="lede">Desarrollador backend. Programo desde 2021: APIs REST con Ruby on Rails y Node, pruebas con RSpec y, hoy, SQL y Python sobre bases en producción, donde equivocarse cuesta. Lo que más me gusta es tomar un proceso que alguien lleva meses haciendo a mano y dejarlo andando solo.</p>
         <div class="statrow">
           <div><b>4+</b><span class="lbl">años en código</span></div>
-          <div><b>7</b><span class="lbl">repos públicos</span></div>
-          <div><b class="red">2</b><span class="lbl">proyectos propios en curso</span></div>
+          <div><b class="red">2</b><span class="lbl">herramientas propias con demo</span></div>
+          <div><b>3</b><span class="lbl">apps móviles en flutter</span></div>
         </div>
       </div>
       <div class="heroRed">
@@ -287,7 +336,7 @@ footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;p
 <!-- WORK -->
 <section id="work">
   <div class="wrap">
-    <div class="secHead rv"><h2>trabajo seleccionado</h2><span class="n lbl">/ 02 — 006 proyectos · toca para abrir</span></div>
+    <div class="secHead rv"><h2>trabajo seleccionado</h2><span class="n lbl">/ 02 — 004 proyectos · toca para abrir</span></div>
 
     <article class="projItem rv">
       <div class="proj" role="button" tabindex="0" aria-expanded="false">
@@ -484,94 +533,11 @@ footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;p
         <a class="drepo" href="https://github.com/Jose-Fernandez-12/Finanzas-Gastos" target="_blank" rel="noopener">ver código en github <span>↗</span></a>
       </div></div>
     </article>
-    <article class="projItem rv">
-      <div class="proj" role="button" tabindex="0" aria-expanded="false">
-        <span class="idx">005</span>
-        <div>
-          <h3>task flow</h3>
-          <div class="lbl" style="margin-top:8px">dart · flutter</div>
-        </div>
-        <div>
-          <p>Una app de tareas que hace tres cosas: crear, completar y borrar. La hice para practicar manejo de estado sin meter librerías de más.</p>
-          <div class="tags"><span class="tag">flutter</span><span class="tag">state</span></div>
-        </div>
-        <span class="toggle">+</span>
-      </div>
-      <div class="detail"><div class="inner">
-        <div class="dcols">
-          <div>
-            <span class="lbl red">/ qué hace</span>
-            <h5>el problema</h5>
-            <ul>
-            <li>Crear, completar y borrar tareas. No hace nada más, a propósito.</li>
-            <li>Las tareas siguen ahí cuando cierras la app.</li>
-            </ul>
-          </div>
-          <div>
-            <span class="lbl">/ cómo funciona</span>
-            <h5>por dentro</h5>
-            <ul>
-            <li>Manejo de estado explícito, sin meter librerías pesadas para algo de este tamaño.</li>
-            <li>Guarda en local con cada cambio.</li>
-            </ul>
-          </div>
-          <div>
-            <span class="lbl">/ construido con</span>
-            <h5>stack</h5>
-            <ul>
-            <li>Flutter y Dart.</li>
-            <li>Un ejercicio para practicar alcance mínimo y código que se entienda al releerlo.</li>
-            </ul>
-          </div>
-        </div>
-        <a class="drepo" href="https://github.com/Jose-Fernandez-12/Task_Flow" target="_blank" rel="noopener">ver código en github <span>↗</span></a>
-      </div></div>
-    </article>
-    <article class="projItem rv">
-      <div class="proj" role="button" tabindex="0" aria-expanded="false">
-        <span class="idx">006</span>
-        <div>
-          <h3>comics geek — api</h3>
-          <div class="lbl" style="margin-top:8px">ruby on rails · postgresql</div>
-        </div>
-        <div>
-          <p>Mi primera API seria en Rails: un catálogo de cómics con autores, colecciones y ejemplares, sobre PostgreSQL y con pruebas.</p>
-          <div class="tags"><span class="tag">rails</span><span class="tag">postgres</span><span class="tag">api rest</span></div>
-        </div>
-        <span class="toggle">+</span>
-      </div>
-      <div class="detail"><div class="inner">
-        <div class="dcols">
-          <div>
-            <span class="lbl red">/ qué hace</span>
-            <h5>el problema</h5>
-            <ul>
-            <li>API REST para un catálogo de cómics con colecciones, autores y ejemplares.</li>
-            <li>Endpoints CRUD que cualquier frontend puede consumir.</li>
-            </ul>
-          </div>
-          <div>
-            <span class="lbl">/ cómo funciona</span>
-            <h5>por dentro</h5>
-            <ul>
-            <li>Modelos de Rails con asociaciones y validaciones en el dominio, no en el controlador.</li>
-            <li>Respuestas JSON serializadas y versionadas.</li>
-            <li>Esquema relacional normalizado en PostgreSQL.</li>
-            </ul>
-          </div>
-          <div>
-            <span class="lbl">/ construido con</span>
-            <h5>stack</h5>
-            <ul>
-            <li>Ruby on Rails y PostgreSQL.</li>
-            <li>Migraciones y seeds versionados.</li>
-            <li>Aquí aprendí el stack con el que después trabajé en Koombea.</li>
-            </ul>
-          </div>
-        </div>
-        <a class="drepo" href="https://github.com/Jose-Fernandez-12/comics_geek_backend" target="_blank" rel="noopener">ver código en github <span>↗</span></a>
-      </div></div>
-    </article>
+    <div class="others rv">
+      <div class="lbl">/ otros proyectos</div>
+      <a class="other" href="https://github.com/Jose-Fernandez-12/Task_Flow" target="_blank" rel="noopener"><b>task flow</b><span class="lbl">dart · flutter</span><span class="desc">App de tareas para practicar manejo de estado sin librerías de más.</span><span class="go">↗</span></a>
+      <a class="other" href="https://github.com/Jose-Fernandez-12/comics_geek_backend" target="_blank" rel="noopener"><b>comics geek — api</b><span class="lbl">ruby on rails · postgresql</span><span class="desc">Mi primera API seria en Rails: un catálogo de cómics sobre PostgreSQL, con pruebas.</span><span class="go">↗</span></a>
+    </div>
   </div>
 </section>
 
@@ -582,25 +548,22 @@ footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;p
   </div>
   <div class="nowGrid">
     <div class="rv">
-      <div class="lbl red">● activo · diciembre 2026</div>
+      <div class="lbl red">● activo</div>
       <h4>colmena</h4>
       <p>Orquestador de agentes de IA en Rust. Ahora: el sistema de validación y la revisión cruzada, donde un agente revisa lo que escribió otro.</p>
-      <div class="barline" data-fill="62"><i></i></div>
-      <div class="lbl" style="margin-top:6px">núcleo funcional — 62%</div>
+      <div class="tags"><span class="tag hot">en desarrollo</span><span class="tag">núcleo funcional</span></div>
     </div>
     <div class="rv">
       <div class="lbl red">● activo</div>
       <h4>orquestaflow v2</h4>
       <p>Exportación de consultas a Excel, nodos de scraping más estables y programación de flujos por cron. Último release mergeado a <b>main</b>.</p>
-      <div class="barline" data-fill="80"><i></i></div>
-      <div class="lbl" style="margin-top:6px">v2.0.1 estable — 80%</div>
+      <div class="tags"><span class="tag hot">estable</span><span class="tag">v2.0.1</span></div>
     </div>
     <div class="rv">
       <div class="lbl">● en curso</div>
       <h4>ingeniería de sistemas — ibero</h4>
       <p>Cursando Ingeniería de Sistemas en la Corporación Universitaria Iberoamericana.</p>
-      <div class="barline" data-fill="45"><i></i></div>
-      <div class="lbl" style="margin-top:6px">semestre en curso — 45%</div>
+      <div class="tags"><span class="tag">en curso</span></div>
     </div>
   </div>
 </section>
@@ -630,7 +593,7 @@ footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;p
     <div class="rv">
       <div class="lbl red">/ 04</div>
       <h4>el gym</h4>
-      <p>Cuando cierro el portátil, me voy al gym. Es mi manera de desconectar.</p>
+      <p>Entreno fuerza con pesas y, desde hace un par de años, es parte fija de mi semana. Cuando cierro el portátil, me voy al gym: es mi manera de desconectar.</p>
     </div>
   </div>
 </section>
@@ -720,7 +683,6 @@ footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;p
   <div class="links">
     <a href="https://github.com/Jose-Fernandez-12" target="_blank" rel="noopener">github <span>↗</span></a>
     <a href="https://linkedin.com/in/jose-fernandez-llanos" target="_blank" rel="noopener">linkedin <span>↗</span></a>
-    <a href="tel:+573147045921">+57 314 704 5921 <span>↗</span></a>
     <a href="mailto:josefernandez012571@gmail.com">email <span>↗</span></a>
   </div>
 </section>
@@ -772,8 +734,6 @@ const io = new IntersectionObserver(entries=>{
   entries.forEach(en=>{
     if(en.isIntersecting){
       en.target.classList.add('in');
-      const b = en.target.querySelector('.barline');
-      if(b) setTimeout(()=>{ b.querySelector('i').style.width = b.dataset.fill+'%'; }, 220);
       io.unobserve(en.target);
     }
   });

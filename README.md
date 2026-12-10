@@ -21,9 +21,14 @@ python3 -m http.server 8000
 - **Hero** — identidad y perfil profesional
 - **Work** — proyectos seleccionados enlazados a sus repositorios
 - **Now** — en qué estoy trabajando actualmente
+- **Fuera del código** — lo que me gusta: automatizar, resolver problemas, aprender y el gym
 - **Stack** — lenguajes, bases de datos, testing y DevOps
 - **Trayectoria** — experiencia, educación y certificaciones
 - **Contacto**
+
+## Idiomas
+
+- Español en `index.html`, inglés en `en/index.html`. Si cambias un texto, cámbialo en los dos.
 
 ## Accesibilidad
 
