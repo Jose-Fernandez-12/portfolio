@@ -135,7 +135,12 @@ opening your mail client. thanks for making it this far.`);
 #eg .eg-ps{color:var(--red,#ff2a14);white-space:nowrap}
 #eg input{flex:1;min-width:0;background:none;border:0;outline:0;color:#e8e6e1;font:inherit;caret-color:var(--red,#ff2a14)}
 #eg .eg-node{display:inline-block;min-width:1ch}
-@media(max-width:700px){#eg{height:72vh;font-size:12px}#eg input{font-size:16px}}
+#eg .eg-chips{display:none;flex-wrap:wrap;gap:6px;padding:10px 14px 2px;border-top:1px solid #2a2a2a}
+#eg .eg-chips button{background:none;border:1px solid #444;color:#e8e6e1;font:inherit;font-size:12px;padding:5px 9px;cursor:pointer}
+#eg .eg-chips button:active{background:var(--red,#ff2a14);border-color:var(--red,#ff2a14)}
+#eg.mob{top:0;bottom:auto;height:100vh;border-top:0;box-shadow:none;font-size:12px}
+#eg.mob .eg-chips{display:flex}
+#eg.mob input{font-size:16px}
 @media(prefers-reduced-motion:reduce){#eg{transition:none}}
 .eg-hint{opacity:.55;cursor:pointer;background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;padding:0}
 .eg-hint:hover{opacity:1;color:var(--red,#ff2a14)}`;
@@ -152,6 +157,7 @@ opening your mail client. thanks for making it this far.`);
   <div class="eg-bar"><span>● ${t('terminal secreta', 'secret terminal')} — ${t('escribe', 'type')} help</span>
     <button type="button" aria-label="${t('Cerrar terminal', 'Close terminal')}">esc ✕</button></div>
   <div class="eg-out" aria-live="polite"></div>
+  <div class="eg-chips" aria-label="${t('Comandos', 'Commands')}"></div>
   <form class="eg-line" autocomplete="off"><span class="eg-ps">${PS}</span>
     <input type="text" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="${t('Comando', 'Command')}"></form>`;
   document.body.appendChild(box);
@@ -188,7 +194,7 @@ opening your mail client. thanks for making it this far.`);
       print(t(
         `<span class="eg-red">✓</span> flujo completado en 0.8 s. esto, pero de verdad: ${link(GH + '/OrquestaFlow', 'OrquestaFlow')}`,
         `<span class="eg-red">✓</span> flow finished in 0.8 s. the real thing: ${link(GH + '/OrquestaFlow', 'OrquestaFlow')}`));
-      input.disabled = false; input.focus();
+      input.disabled = false; if (!mobile) input.focus();
     };
     const tick = () => {
       const n = lines[i].querySelector('.eg-node');
@@ -232,22 +238,56 @@ opening your mail client. thanks for making it this far.`);
     }
   });
 
+  /* móvil: la terminal ocupa exactamente el área visible (por encima del teclado)
+     y no abre el teclado sola; se usa con los botones de comandos o tocando la línea. */
+  let mobile = false;
+  const vv = window.visualViewport;
+  function fit() {
+    if (!mobile) return;
+    box.style.top = (vv ? vv.offsetTop : 0) + 'px';
+    box.style.height = (vv ? vv.height : innerHeight) + 'px';
+    out.scrollTop = out.scrollHeight;
+  }
+  const chips = box.querySelector('.eg-chips');
+  (EN ? ['help', 'whoami', 'ls projects', 'stack', 'cat gym.txt', 'run orquestaflow', 'contact', 'sudo hire']
+      : ['help', 'whoami', 'ls proyectos', 'stack', 'cat gym.txt', 'run orquestaflow', 'contacto', 'sudo contratar'])
+    .forEach(c => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = c;
+      b.addEventListener('click', () => { if (!input.disabled) exec(c); });
+      chips.appendChild(b);
+    });
+
   function open() {
-    if (!box.hidden && box.classList.contains('on')) { input.focus(); return; }
+    if (!box.hidden && box.classList.contains('on')) { if (!mobile) input.focus(); return; }
     lastFocus = document.activeElement;
+    mobile = TOUCH || innerWidth <= 700;
+    box.classList.toggle('mob', mobile);
+    if (mobile) {
+      document.documentElement.style.overflow = 'hidden';
+      fit();
+      if (vv) { vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit); }
+    } else { box.style.top = ''; box.style.height = ''; }
     box.hidden = false;
     requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add('on')));
     if (!greeted) {
       greeted = true;
       print(t(
-        `encontraste la terminal. escribe <b>help</b> para ver qué puedes hacer.`,
-        `you found the terminal. type <b>help</b> to see what you can do.`));
+        mobile ? `encontraste la terminal. toca un comando de abajo o escribe <b>help</b>.`
+               : `encontraste la terminal. escribe <b>help</b> para ver qué puedes hacer.`,
+        mobile ? `you found the terminal. tap a command below or type <b>help</b>.`
+               : `you found the terminal. type <b>help</b> to see what you can do.`));
     }
-    setTimeout(() => input.focus(), REDUCED ? 0 : 120);
+    if (!mobile) setTimeout(() => input.focus(), REDUCED ? 0 : 120);
   }
 
   function close() {
     box.classList.remove('on');
+    input.blur();
+    if (mobile) {
+      document.documentElement.style.overflow = '';
+      if (vv) { vv.removeEventListener('resize', fit); vv.removeEventListener('scroll', fit); }
+    }
     setTimeout(() => { box.hidden = true; }, REDUCED ? 0 : 320);
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
