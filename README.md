@@ -26,6 +26,10 @@ python3 -m http.server 8000
 - **Trayectoria** — experiencia, educación y certificaciones
 - **Contacto**
 
+## CV
+
+- `cv-jose-fernandez.pdf` en la raíz. Lo enlazan el hero y el contacto de las dos versiones.
+
 ## Idiomas
 
 - Español en `index.html`, inglés en `en/index.html`. Si cambias un texto, cámbialo en los dos.

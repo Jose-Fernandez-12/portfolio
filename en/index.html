@@ -27,6 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
 <style>
 :root{
   --bone:#e8e6e1;
@@ -98,6 +99,17 @@ header{position:fixed;top:0;left:0;right:0;z-index:9000;background:rgba(232,230,
   .bar nav{gap:12px}
   .bar nav a{font-size:9.5px;letter-spacing:.1em}
 }
+/* móvil: el menú baja a su propia fila y se desliza en horizontal */
+@media(max-width:700px){
+  .bar{flex-wrap:wrap;row-gap:6px}
+  .bar nav{order:3;width:100%;overflow-x:auto;scrollbar-width:none;padding:2px 28px 3px 0;gap:18px;
+    -webkit-mask-image:linear-gradient(to right,#000 86%,transparent);mask-image:linear-gradient(to right,#000 86%,transparent)}
+  .bar nav::-webkit-scrollbar{display:none}
+  .bar nav a{white-space:nowrap;flex:none}
+  body>main{padding-top:66px}
+  html section[id]{scroll-margin-top:74px}
+  .ctas a{font-size:12px;letter-spacing:.1em;padding:13px 12px}
+}
 /* legibilidad en móvil: etiquetas pequeñas un poco más grandes */
 @media(max-width:700px){
   .lbl,.secHead .n{font-size:11px;letter-spacing:.12em}
@@ -141,6 +153,15 @@ main{padding-top:38px}
 .statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
 .statrow b{font-family:"Archivo";font-variation-settings:"wdth" 125,"wght" 800;font-size:clamp(22px,3vw,40px);display:block;line-height:1}
 
+/* ---------- llamadas a la acción del hero ---------- */
+.ctas{display:grid;grid-template-columns:1fr 1fr;margin-top:18px;border:1px solid var(--ink)}
+.ctas a{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;transition:background .2s,color .2s}
+.ctas a:first-child{background:var(--ink);color:var(--bone)}
+.ctas a + a{border-left:1px solid var(--ink)}
+.ctas a:hover{background:var(--red);color:#fff}
+section[id]{scroll-margin-top:44px}
+.bar nav{position:relative}
+
 /* ---------- marquee ---------- */
 .marq{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);background:var(--ink);color:var(--bone);overflow:hidden;white-space:nowrap}
 .marq .track{display:inline-flex;gap:0;animation:slide 32s linear infinite;will-change:transform}
@@ -156,9 +177,10 @@ section{border-bottom:1px solid var(--ink);position:relative}
 .secHead .n{font-size:10px;letter-spacing:.2em}
 
 /* reveal */
-.rv{opacity:0;transform:translateY(22px);transition:opacity .6s cubic-bezier(.2,.7,.3,1),transform .6s cubic-bezier(.2,.7,.3,1)}
-.rv.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.marq .track{animation:none}}
+/* las apariciones solo se activan si el JS está disponible; sin JS todo se ve */
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .6s cubic-bezier(.2,.7,.3,1),transform .6s cubic-bezier(.2,.7,.3,1)}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.marq .track{animation:none}}
 
 /* ---------- work ---------- */
 .projItem{border-bottom:1px solid var(--line)}
@@ -280,10 +302,10 @@ footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;p
     <div class="sig"><span class="dot"></span> JF<span class="full"> — backend&nbsp;/&nbsp;automation</span></div>
     <nav>
       <a href="#work">work</a>
+      <a href="#exp">experience</a>
+      <a href="#stack">stack</a>
       <a href="#now">now</a>
       <a href="#about">about</a>
-      <a href="#stack">stack</a>
-      <a href="#exp">exp</a>
       <a href="#contact">contact</a>
     </nav>
     <div class="barR"><div class="sig" id="clock">--:--:-- COT</div><a class="lang" href="../index.html" hreflang="es" lang="es" title="Leer en español">es</a></div>
@@ -300,19 +322,20 @@ footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;p
       <span>/ es — en (b1)</span>
       <span class="red">/ always learning something</span>
     </div>
-    <h1 class="name disp">
-      <span class="glitch" data-t="jose">jose</span><br>
-      <span class="glitch" data-t="fernandez">fernandez</span>
+    <h1 class="name disp" aria-label="Jose Fernandez">
+      <span class="glitch" aria-hidden="true" data-t="jose">jose</span><br>
+      <span class="glitch" aria-hidden="true" data-t="fernandez">fernandez</span>
     </h1>
     <div class="heroGrid">
       <div>
         <div class="lbl">/ 00 — profile</div>
         <p class="lede">Backend developer. I've been writing code since 2021: REST APIs with Ruby on Rails and Node, tests with RSpec and, these days, SQL and Python on production databases, where mistakes are expensive. What I enjoy most is taking a process someone has been doing by hand for months and leaving it running on its own.</p>
         <div class="statrow">
-          <div><b>4+</b><span class="lbl">years of code</span></div>
+          <div><b>2021</b><span class="lbl">coding since</span></div>
           <div><b class="red">2</b><span class="lbl">own tools with a demo</span></div>
           <div><b>3</b><span class="lbl">flutter mobile apps</span></div>
         </div>
+        <div class="ctas"><a href="../cv-jose-fernandez.pdf" target="_blank" rel="noopener" hreflang="es">cv (spanish) <span>↓</span></a><a href="#contact">get in touch <span>→</span></a></div>
       </div>
       <div class="heroRed">
         <div class="lbl">/ 01 — current signal</div>
@@ -432,7 +455,7 @@ footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;p
             <h5>stack</h5>
             <ul>
             <li>Nodes for HTTP requests, scraping and queries to SQLite or SQL Server.</li>
-            <li>Data transformation and export to Excel.</li>
+            <li>Data transformation and export to CSV and Excel.</li>
             <li>Node and Express on the back, React with TypeScript on the front.</li>
             <li>Cron for flows that need to repeat without anyone triggering them.</li>
             </ul>
@@ -495,7 +518,7 @@ footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;p
           <div class="lbl" style="margin-top:8px">dart · flutter</div>
         </div>
         <div>
-          <p>I built it because no app handled my credit cards the way I need: income, card debt with its statement date, and goals. I use it every month and change it whenever something gets in my way.</p>
+          <p>I built it because no app handled my finances the way I need: income, card debt with its statement date, and goals. It shows my liquidity and how much debt I carry, and I use it every month.</p>
           <div class="tags"><span class="tag">flutter</span><span class="tag">finance</span><span class="tag">personal use</span></div>
         </div>
         <span class="toggle">+</span>
@@ -509,6 +532,7 @@ footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;p
             <li>Tracks income and expenses with my categories, not the ones a generic app ships with.</li>
             <li>Follows card debt with its statement and payment dates.</li>
             <li>Tells me how much is really available, after what's already committed.</li>
+            <li>Calculates liquidity and debt ratio, and classifies financial risk as low, medium or high.</li>
             </ul>
           </div>
           <div>
@@ -516,7 +540,7 @@ footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;p
             <h5>under the hood</h5>
             <ul>
             <li>The data model is built around the real case: a fixed monthly salary and recurring payments.</li>
-            <li>It calculates the projected balance up to the next statement on its own.</li>
+            <li>Projects the balance up to the next statement and simulates how debts go down depending on what I pay.</li>
             <li>Everything local. It doesn't connect to bank accounts.</li>
             </ul>
           </div>
@@ -541,90 +565,10 @@ footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;p
   </div>
 </section>
 
-<!-- NOW -->
-<section id="now">
-  <div class="wrap">
-    <div class="secHead rv"><h2>what i'm on now</h2><span class="n lbl">/ 03 — status</span></div>
-  </div>
-  <div class="nowGrid">
-    <div class="rv">
-      <div class="lbl red">● active</div>
-      <h4>colmena</h4>
-      <p>AI agent orchestrator in Rust. Right now: the validation system and cross-review, where one agent reviews what another one wrote.</p>
-      <div class="tags"><span class="tag hot">in progress</span><span class="tag">working core</span></div>
-    </div>
-    <div class="rv">
-      <div class="lbl red">● active</div>
-      <h4>orquestaflow v2</h4>
-      <p>Query export to Excel, more stable scraping nodes and cron scheduling for flows. Latest release merged into <b>main</b>.</p>
-      <div class="tags"><span class="tag hot">stable</span><span class="tag">v2.0.1</span></div>
-    </div>
-    <div class="rv">
-      <div class="lbl">● ongoing</div>
-      <h4>systems engineering — ibero</h4>
-      <p>Studying Systems Engineering at Corporación Universitaria Iberoamericana.</p>
-      <div class="tags"><span class="tag">ongoing</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- ABOUT -->
-<section id="about">
-  <div class="wrap">
-    <div class="secHead rv"><h2>off the clock</h2><span class="n lbl">/ 04 — about me</span></div>
-    <p class="aboutLede rv">What doesn't fit on a CV: what hooks me about the work, and what I do once I close the laptop.</p>
-  </div>
-  <div class="nowGrid aboutGrid">
-    <div class="rv">
-      <div class="lbl red">/ 01</div>
-      <h4>automating the repetitive</h4>
-      <p>If a task repeats, it won't leave me alone until I automate it. That habit ended up becoming a whole tool: OrquestaFlow.</p>
-    </div>
-    <div class="rv">
-      <div class="lbl red">/ 02</div>
-      <h4>solving problems</h4>
-      <p>A weird bug hooks me more than a clean task. I don't settle for the patch: I want to understand why it happened, even if that means digging down into the database.</p>
-    </div>
-    <div class="rv">
-      <div class="lbl red">/ 03</div>
-      <h4>learning something new</h4>
-      <p>I learn by building. Colmena got me into Rust and Tauri; my personal apps, into Flutter. And alongside that, I'm studying Systems Engineering.</p>
-    </div>
-    <div class="rv">
-      <div class="lbl red">/ 04</div>
-      <h4>the gym</h4>
-      <p>I do strength training with weights, and for a couple of years now it's been a fixed part of my week. When I close the laptop, I head to the gym: it's how I switch off.</p>
-    </div>
-  </div>
-</section>
-
-<!-- STACK -->
-<section id="stack">
-  <div class="wrap">
-    <div class="secHead rv"><h2>stack</h2><span class="n lbl">/ 05 — tools</span></div>
-  </div>
-  <div class="stack">
-    <div class="rv"><span class="lbl">/ languages</span><b>ruby</b><small>rails + rspec, what i used at koombea</small></div>
-    <div class="rv"><span class="lbl">/ languages</span><b>python</b><small>my validation scripts at consware</small></div>
-    <div class="rv"><span class="lbl">/ languages</span><b>javascript / ts</b><small>node + react, all of orquestaflow</small></div>
-    <div class="rv"><span class="lbl">/ languages</span><b>java</b><small>oop fundamentals</small></div>
-    <div class="rv"><span class="lbl">/ languages</span><b>rust</b><small>the core of colmena</small></div>
-    <div class="rv"><span class="lbl">/ mobile</span><b>dart · flutter</b><small>my personal apps</small></div>
-    <div class="rv"><span class="lbl">/ apis</span><b>rest · graphql</b><small>swagger / rswag</small></div>
-    <div class="rv"><span class="lbl">/ real time</span><b>websockets</b><small>socket.io, live progress</small></div>
-    <div class="rv"><span class="lbl">/ data</span><b>sql server</b><small>my day to day at consware</small></div>
-    <div class="rv"><span class="lbl">/ data</span><b>postgresql · mysql</b><small>behind my rails apis</small></div>
-    <div class="rv"><span class="lbl">/ data</span><b>mongodb · sqlite</b><small>sqlite as a node in orquestaflow</small></div>
-    <div class="rv"><span class="lbl">/ testing</span><b>rspec · jest</b><small>tests in rails and node</small></div>
-    <div class="rv"><span class="lbl">/ devops</span><b>docker · ci/cd</b><small>git, github, gitlab</small></div>
-    <div class="rv"><span class="lbl">/ process</span><b>scrum</b><small>scrumstudy certified</small></div>
-  </div>
-</section>
-
 <!-- EXPERIENCE -->
 <section id="exp">
   <div class="wrap">
-    <div class="secHead rv"><h2>experience</h2><span class="n lbl">/ 06 — track record</span></div>
+    <div class="secHead rv"><h2>experience</h2><span class="n lbl">/ 03 — track record</span></div>
 
     <div class="exp rv">
       <div>
@@ -636,6 +580,8 @@ footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;p
         <ul>
           <li>Merged operational processes that used to take several steps into a single SQL Server query.</li>
           <li>Moved data validations the team did by hand into Python scripts.</li>
+          <li>Automated, with Selenium, internal processes that were done by hand in the browser every day.</li>
+          <li>Reconcile data across systems so the numbers match everywhere.</li>
           <li>When something breaks in production I don't stop at the symptom: I follow the incident down to the business rule that causes it.</li>
         </ul>
       </div>
@@ -665,10 +611,92 @@ footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;p
         <ul>
           <li><b>Systems Engineering (in progress)</b> — Corporación Universitaria Iberoamericana.</li>
           <li><b>Technologist in Information Systems Analysis and Development</b> — SENA, 2021–2022.</li>
-          <li><b>Misión TIC 2022</b> — software development, Universidad del Norte.</li>
-          <li>Google Cloud Fundamentals: Core Infrastructure · Scrum Fundamentals Certified (SCRUMstudy) · NoSQL and SQL Databases (SENA) · English Does Work Level 6 (SENA).</li>
+          <li><b>Misión TIC 2022</b> — programming with a focus on web applications (800 hours), Universidad del Norte and MinTIC.</li>
+          <li><b>Technical High School Diploma in Software Programming</b> — I. E. Técnica Francisco de Paula Santander, Galapa, 2019.</li>
+          <li>Google Cloud Fundamentals: Core Infrastructure (2024) · English Does Work, Level 6 — SENA (2024) · SQL and NoSQL Databases — SENA (2021) · Scrum Fundamentals Certified — SCRUMstudy · Scrum for software projects — SENA.</li>
         </ul>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- STACK -->
+<section id="stack">
+  <div class="wrap">
+    <div class="secHead rv"><h2>stack</h2><span class="n lbl">/ 04 — tools</span></div>
+  </div>
+  <div class="stack">
+    <div class="rv"><span class="lbl">/ languages</span><b>ruby</b><small>rails + rspec, what i used at koombea</small></div>
+    <div class="rv"><span class="lbl">/ languages</span><b>python</b><small>my validation scripts at consware</small></div>
+    <div class="rv"><span class="lbl">/ automation</span><b>selenium</b><small>internal processes at consware</small></div>
+    <div class="rv"><span class="lbl">/ languages</span><b>javascript / ts</b><small>node + react, all of orquestaflow</small></div>
+    <div class="rv"><span class="lbl">/ languages</span><b>java</b><small>oop fundamentals</small></div>
+    <div class="rv"><span class="lbl">/ languages</span><b>rust</b><small>the core of colmena</small></div>
+    <div class="rv"><span class="lbl">/ mobile</span><b>dart · flutter</b><small>my personal apps</small></div>
+    <div class="rv"><span class="lbl">/ apis</span><b>rest · graphql</b><small>swagger / rswag · postman</small></div>
+    <div class="rv"><span class="lbl">/ real time</span><b>websockets</b><small>socket.io, live progress</small></div>
+    <div class="rv"><span class="lbl">/ data</span><b>sql server</b><small>my day to day at consware</small></div>
+    <div class="rv"><span class="lbl">/ data</span><b>postgresql · mysql</b><small>behind my rails apis</small></div>
+    <div class="rv"><span class="lbl">/ data</span><b>mongodb · sqlite</b><small>sqlite as a node in orquestaflow</small></div>
+    <div class="rv"><span class="lbl">/ testing</span><b>rspec · jest</b><small>tests in rails and node</small></div>
+    <div class="rv"><span class="lbl">/ devops</span><b>docker · ci/cd</b><small>git, github, gitlab</small></div>
+    <div class="rv"><span class="lbl">/ process</span><b>scrum</b><small>scrumstudy certified</small></div>
+  </div>
+</section>
+
+<!-- NOW -->
+<section id="now">
+  <div class="wrap">
+    <div class="secHead rv"><h2>what i'm on now</h2><span class="n lbl">/ 05 — status</span></div>
+  </div>
+  <div class="nowGrid">
+    <div class="rv">
+      <div class="lbl red">● active</div>
+      <h4>colmena</h4>
+      <p>AI agent orchestrator in Rust. Right now: the validation system and cross-review, where one agent reviews what another one wrote.</p>
+      <div class="tags"><span class="tag hot">in progress</span><span class="tag">working core</span></div>
+    </div>
+    <div class="rv">
+      <div class="lbl red">● active</div>
+      <h4>orquestaflow v2</h4>
+      <p>Query export to Excel, more stable scraping nodes and cron scheduling for flows. Latest release merged into <b>main</b>.</p>
+      <div class="tags"><span class="tag hot">stable</span><span class="tag">v2.0.1</span></div>
+    </div>
+    <div class="rv">
+      <div class="lbl">● ongoing</div>
+      <h4>systems engineering — ibero</h4>
+      <p>Studying Systems Engineering at Corporación Universitaria Iberoamericana.</p>
+      <div class="tags"><span class="tag">ongoing</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <div class="secHead rv"><h2>off the clock</h2><span class="n lbl">/ 06 — about me</span></div>
+    <p class="aboutLede rv">What doesn't fit on a CV: what hooks me about the work, and what I do once I close the laptop.</p>
+  </div>
+  <div class="nowGrid aboutGrid">
+    <div class="rv">
+      <div class="lbl red">/ 01</div>
+      <h4>automating the repetitive</h4>
+      <p>If a task repeats, it won't leave me alone until I automate it. That habit ended up becoming a whole tool: OrquestaFlow.</p>
+    </div>
+    <div class="rv">
+      <div class="lbl red">/ 02</div>
+      <h4>solving problems</h4>
+      <p>A weird bug hooks me more than a clean task. I don't settle for the patch: I want to understand why it happened, even if that means digging down into the database.</p>
+    </div>
+    <div class="rv">
+      <div class="lbl red">/ 03</div>
+      <h4>learning something new</h4>
+      <p>I learn by building. Colmena got me into Rust and Tauri; my personal apps, into Flutter. And alongside that, I'm studying Systems Engineering.</p>
+    </div>
+    <div class="rv">
+      <div class="lbl red">/ 04</div>
+      <h4>the gym</h4>
+      <p>I do strength training with weights, and for a couple of years now it's been a fixed part of my week. When I close the laptop, I head to the gym: it's how I switch off.</p>
     </div>
   </div>
 </section>
@@ -683,6 +711,7 @@ footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;p
   <div class="links">
     <a href="https://github.com/Jose-Fernandez-12" target="_blank" rel="noopener">github <span>↗</span></a>
     <a href="https://linkedin.com/in/jose-fernandez-llanos" target="_blank" rel="noopener">linkedin <span>↗</span></a>
+    <a href="../cv-jose-fernandez.pdf" target="_blank" rel="noopener" hreflang="es">cv (spanish) <span>↓</span></a>
     <a href="mailto:josefernandez012571@gmail.com">email <span>↗</span></a>
   </div>
 </section>
@@ -705,6 +734,7 @@ tick(); setInterval(tick,1000);
 
 // scroll progress
 const prog = document.getElementById('prog');
+let lastCur = '';
 function onScroll(){
   const h = document.documentElement.scrollHeight - window.innerHeight;
   prog.style.width = (h>0 ? (window.scrollY/h)*100 : 0) + '%';
@@ -716,6 +746,12 @@ function onScroll(){
   document.querySelectorAll('.bar nav a').forEach(a=>{
     a.classList.toggle('on', a.getAttribute('href') === '#'+cur);
   });
+  // en móvil el menú se desliza: mantener visible la sección activa
+  if(cur !== lastCur){
+    lastCur = cur;
+    const nav = document.querySelector('.bar nav'), a = nav && nav.querySelector('a.on');
+    if(a && nav.scrollWidth > nav.clientWidth) nav.scrollTo({left: a.offsetLeft - (nav.clientWidth - a.offsetWidth)/2, behavior:'smooth'});
+  }
 }
 window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
 
@@ -751,14 +787,17 @@ document.querySelectorAll('.projItem').forEach(item=>{
   };
   const vid = item.querySelector('video');
   if(vid){ vid.addEventListener('click', e=>e.stopPropagation()); }
-  head.addEventListener('click', ()=>{ open(); const v=item.querySelector('video');
-    if(v){ if(item.classList.contains('open')){ v.play().catch(()=>{}); } else { v.pause(); } } });
-  head.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(); } });
+  // clic y teclado hacen lo mismo: abrir/cerrar y reproducir/pausar el video
+  const toggle = () => { open();
+    if(vid){ if(item.classList.contains('open')){ vid.play().catch(()=>{}); } else { vid.pause(); } } };
+  head.addEventListener('click', toggle);
+  head.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggle(); } });
 });
 
 // scramble headline on load
 const CH = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ#%&/0123456789';
-document.querySelectorAll('.name .glitch').forEach((el,k)=>{
+// (se omite si el usuario prefiere menos movimiento)
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('.name .glitch').forEach((el,k)=>{
   const final = el.dataset.t; let f = 0;
   const id = setInterval(()=>{
     el.textContent = final.split('').map((c,i)=> i < f ? c : CH[Math.floor(Math.random()*CH.length)].toLowerCase()).join('');
