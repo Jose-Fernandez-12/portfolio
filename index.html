@@ -333,14 +333,14 @@ footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;p
         <div class="statrow">
           <div><b>2021</b><span class="lbl">programando desde</span></div>
           <div><b class="red">2</b><span class="lbl">herramientas propias con demo</span></div>
-          <div><b>3</b><span class="lbl">apps móviles en flutter</span></div>
+          <div><b>2</b><span class="lbl">apps móviles en flutter</span></div>
         </div>
         <div class="ctas"><a href="cv-jose-fernandez.pdf" target="_blank" rel="noopener">descargar cv <span>↓</span></a><a href="#contact">escríbeme <span>→</span></a></div>
       </div>
       <div class="heroRed">
         <div class="lbl">/ 01 — señal actual</div>
         <p class="lede" style="color:#fff">Analista de soporte y desarrollo en Consware desde marzo de 2025. En el día a día escribo SQL sobre bases en producción y scripts de Python que automatizan validaciones, y sigo cada incidencia hasta su causa raíz.</p>
-        <p class="lede" style="color:#fff;margin-top:10px">Fuera del trabajo construyo dos herramientas propias: <b>OrquestaFlow</b>, para encadenar procesos repetitivos en un lienzo de nodos, y <b>Colmena</b>, para correr varios agentes de IA sobre el mismo repositorio.</p>
+        <p class="lede" style="color:#fff;margin-top:10px">Fuera del trabajo construyo dos herramientas propias: <b>OrquestaFlow</b>, para probar y encadenar APIs sin repetir el login en cada prueba, y <b>Colmena</b>, para que varios agentes de IA trabajen en el mismo repositorio sin pisarse.</p>
         <div class="lbl" style="margin-top:18px">/ estudiando</div>
         <div class="disp" style="font-size:clamp(20px,2.6vw,34px);color:#fff;margin-top:4px">ingeniería de sistemas</div>
       </div>
@@ -359,7 +359,7 @@ footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;p
 <!-- WORK -->
 <section id="work">
   <div class="wrap">
-    <div class="secHead rv"><h2>trabajo seleccionado</h2><span class="n lbl">/ 02 — 004 proyectos · toca para abrir</span></div>
+    <div class="secHead rv"><h2>trabajo seleccionado</h2><span class="n lbl">/ 02 — 003 proyectos · toca para abrir</span></div>
 
     <article class="projItem rv">
       <div class="proj" role="button" tabindex="0" aria-expanded="false">
@@ -369,7 +369,7 @@ footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;p
           <div class="lbl" style="margin-top:8px">rust · tauri · desktop</div>
         </div>
         <div>
-          <p>App de escritorio para correr varios agentes de IA a la vez sobre un mismo repositorio (Claude Code, Hermes, Antigravity) y seguirlos desde una sola ventana, en vez de tener seis terminales abiertas.</p>
+          <p>Escribo una meta y Colmena la reparte entre varios agentes de IA (Claude Code, Hermes, Antigravity). Cada uno trabaja en su propia rama, y yo apruebo y fusiono desde una sola ventana en vez de tener seis terminales abiertas.</p>
           <div class="tags"><span class="tag hot">en construcción</span><span class="tag">rust</span><span class="tag">agentes ia</span><span class="tag">multi-proceso</span></div>
         </div>
         <span class="toggle">+</span>
@@ -382,30 +382,30 @@ footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;p
         
         <div class="dcols">
           <div>
-            <span class="lbl red">/ qué hace</span>
+            <span class="lbl red">/ por qué existe</span>
             <h5>el problema</h5>
             <ul>
-            <li>Abro un repositorio y lanzo varios agentes sobre él al mismo tiempo, cada uno con su tarea.</li>
-            <li>Veo lo que escriben todos desde una ventana, en vez de ir saltando entre terminales y perder el hilo.</li>
-            <li>Funciona con Claude Code, Hermes y Antigravity sin cambiar de interfaz.</li>
+            <li>Con varios agentes a la vez terminaba saltando entre terminales, sin saber cuál había acabado y cuál seguía esperando un permiso.</li>
+            <li>Si dos agentes editan los mismos archivos al mismo tiempo, uno puede dañar lo que hizo el otro.</li>
+            <li>En Colmena todo está en un tablero: quién trabaja, quién espera y qué cambios faltan por revisar.</li>
             </ul>
           </div>
           <div>
             <span class="lbl">/ cómo funciona</span>
             <h5>por dentro</h5>
             <ul>
-            <li>Cada agente vive en su propio proceso. Colmena lo arranca, le pasa el contexto y transmite lo que va escribiendo en tiempo real.</li>
-            <li>El agente que revisa nunca es el que escribió el código. Cuando un modelo se revisa a sí mismo se aprueba casi todo.</li>
-            <li>El panel central lleva el estado de cada tarea: corriendo, en revisión o lista.</li>
+            <li>Un agente hace de orquestador y convierte la meta en un plan de hasta ocho tareas. Lo reviso, lo lanzo y las que no dependen entre sí corren en paralelo.</li>
+            <li>Cada tarea que toca código trabaja en su propio <code>git worktree</code>. Reviso los cambios y luego los fusiono.</li>
+            <li>Cada agente guarda un resumen de lo que hizo y lo lee antes de su siguiente tarea en el proyecto.</li>
             </ul>
           </div>
           <div>
             <span class="lbl">/ construido con</span>
             <h5>stack</h5>
             <ul>
-            <li>Rust en el núcleo, porque necesitaba control fino sobre los procesos.</li>
-            <li>Tauri para que la app pese megas y no gigas.</li>
-            <li><code>validator.rs</code> y <code>reviewer.rs</code> van por separado, cada uno con su responsabilidad.</li>
+            <li>Rust en el núcleo: arranca los agentes, lee lo que escriben y controla sus permisos.</li>
+            <li>Tauri para la app de escritorio. Usa el motor web del sistema, así que no carga con un navegador propio.</li>
+            <li>React en la interfaz y SQLite para guardar proyectos, tareas e historial.</li>
             </ul>
           </div>
         </div>
@@ -420,7 +420,7 @@ footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;p
           <div class="lbl" style="margin-top:8px">typescript · node · react</div>
         </div>
         <div>
-          <p>Encadena procesos repetitivos en un flujo visual: cada nodo pasa su resultado al siguiente, así que te autenticas una vez y el token viaja solo. Incluye nodos HTTP, scraping y SQL (SQLite y SQL Server), y los flujos se pueden programar con cron.</p>
+          <p>Nació de probar APIs. Antes de llegar al endpoint que me interesaba tenía que iniciar sesión, sacar un token y pegarlo en la siguiente petición, y así en cada prueba. Ahora armo esa cadena una vez en un lienzo y la corro completa con un clic.</p>
           <div class="tags"><span class="tag hot">activo</span><span class="tag">websockets</span><span class="tag">socket.io</span><span class="tag">sql server</span><span class="tag">grafos dirigidos</span></div>
         </div>
         <span class="toggle">+</span>
@@ -433,31 +433,32 @@ footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;p
         
         <div class="dcols">
           <div>
-            <span class="lbl red">/ qué hace</span>
+            <span class="lbl red">/ por qué existe</span>
             <h5>el problema</h5>
             <ul>
-            <li>Armo el proceso arrastrando nodos en un lienzo, en lugar de repetir la misma secuencia de pasos cada vez que necesito el resultado.</li>
-            <li>El resultado de un nodo queda disponible para los que siguen. Pido el token una vez y las peticiones posteriores ya lo llevan.</li>
-            <li>Lo guardo, lo vuelvo a correr cuando quiera o lo dejo programado para que se ejecute sin mí.</li>
+            <li>Probar un solo endpoint implicaba hacer antes otras cosas: iniciar sesión, obtener el token, copiarlo y pegarlo en la siguiente petición.</li>
+            <li>Si el flujo consumía varios endpoints era más lento todavía, porque los datos de una respuesta había que pasarlos a mano a la siguiente.</li>
+            <li>Ahora el primer nodo inicia sesión y los demás usan su token. Cambio lo que quiero probar y vuelvo a correrlo todo.</li>
             </ul>
           </div>
           <div>
             <span class="lbl">/ cómo funciona</span>
             <h5>por dentro</h5>
             <ul>
-            <li>El flujo se compila a un grafo dirigido. Lo que no depende de nadie arranca en paralelo y el resto espera su turno.</li>
-            <li>Cada nodo publica su resultado en un contexto compartido que los siguientes leen con <code>{{variable}}</code>.</li>
-            <li>El progreso viaja por WebSockets, así veo en qué nodo va sin recargar la página.</li>
+            <li>Un nodo lee lo que devolvió otro con <code>{{login.token}}</code>. No hay que copiar nada.</li>
+            <li>Las conexiones definen el orden. Cada nodo espera a los que necesita y los independientes corren a la vez.</li>
+            <li>En modo debug se detiene en cada nodo y me muestra qué entró y qué salió. Así encuentro en qué paso se dañó.</li>
+            <li>El avance llega por WebSockets y se ve en el lienzo mientras corre.</li>
             </ul>
           </div>
           <div>
             <span class="lbl">/ construido con</span>
             <h5>stack</h5>
             <ul>
-            <li>Nodos de petición HTTP, scraping y consultas a SQLite o SQL Server.</li>
-            <li>Transformación de datos y exportación a CSV y Excel.</li>
-            <li>Node y Express atrás, React con TypeScript adelante.</li>
-            <li>Cron para los flujos que deben repetirse sin que nadie los dispare.</li>
+            <li>Fastify y Socket.io en el backend. React, TypeScript y React Flow en el lienzo.</li>
+            <li>Además de HTTP, tiene nodos de scraping, scripts de Python y consultas a SQLite y SQL Server.</li>
+            <li>Exporta a CSV y Excel, o convierte el flujo en un proyecto de Python que corre sin la app.</li>
+            <li>Los flujos que se repiten se programan con cron.</li>
             </ul>
           </div>
         </div>
@@ -468,57 +469,11 @@ footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;p
       <div class="proj" role="button" tabindex="0" aria-expanded="false">
         <span class="idx">003</span>
         <div>
-          <h3>daily sense</h3>
-          <div class="lbl" style="margin-top:8px">dart · flutter</div>
-        </div>
-        <div>
-          <p>Diario emocional privado. Anotas cómo te sentiste en segundos y, con el tiempo, la app te muestra patrones: qué días bajan y qué se repite antes de una mala racha. Nada sale del dispositivo.</p>
-          <div class="tags"><span class="tag">flutter</span><span class="tag">local-first</span><span class="tag">privacidad</span></div>
-        </div>
-        <span class="toggle">+</span>
-      </div>
-      <div class="detail"><div class="inner">
-        <div class="dcols">
-          <div>
-            <span class="lbl red">/ qué hace</span>
-            <h5>el problema</h5>
-            <ul>
-            <li>Anotas cómo te sentiste y qué pasó ese día. Toma segundos.</li>
-            <li>Con el tiempo aparecen los patrones: qué días caen y qué se repite antes de una mala racha.</li>
-            <li>Hecho para usarse todos los días, que es justo donde fallan las apps de diario.</li>
-            </ul>
-          </div>
-          <div>
-            <span class="lbl">/ cómo funciona</span>
-            <h5>por dentro</h5>
-            <ul>
-            <li>Todo se guarda en el dispositivo. Nada sale hacia un servidor.</li>
-            <li>El análisis corre local sobre el histórico de entradas.</li>
-            <li>Una sola pantalla para registrar, porque si cuesta más que saltárselo nadie lo usa.</li>
-            </ul>
-          </div>
-          <div>
-            <span class="lbl">/ construido con</span>
-            <h5>stack</h5>
-            <ul>
-            <li>Flutter y Dart, una sola base para Android e iOS.</li>
-            <li>Persistencia local embebida.</li>
-            <li>No pide cuenta ni envía telemetría.</li>
-            </ul>
-          </div>
-        </div>
-        <a class="drepo" href="https://github.com/Jose-Fernandez-12/daily_sense" target="_blank" rel="noopener">ver código en github <span>↗</span></a>
-      </div></div>
-    </article>
-    <article class="projItem rv">
-      <div class="proj" role="button" tabindex="0" aria-expanded="false">
-        <span class="idx">004</span>
-        <div>
           <h3>finanzas · gastos</h3>
           <div class="lbl" style="margin-top:8px">dart · flutter</div>
         </div>
         <div>
-          <p>La hice porque ninguna app llevaba mis finanzas como yo las necesito: ingresos, deudas de tarjeta con su fecha de corte y metas. Me muestra mi liquidez y cuánto estoy endeudado, y la uso cada mes.</p>
+          <p>La hice porque ninguna app llevaba mis finanzas como yo las necesito: ingresos, deudas de tarjeta con su fecha de corte y metas. Me dice cuánto puedo gastar de verdad, y la uso cada mes.</p>
           <div class="tags"><span class="tag">flutter</span><span class="tag">finanzas</span><span class="tag">uso propio</span></div>
         </div>
         <span class="toggle">+</span>
@@ -531,22 +486,21 @@ footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;p
 
         <div class="dcols">
           <div>
-            <span class="lbl red">/ qué hace</span>
+            <span class="lbl red">/ por qué existe</span>
             <h5>el problema</h5>
             <ul>
-            <li>Registra ingresos y gastos con mis categorías, no con las que trae una app genérica.</li>
-            <li>Sigue las deudas de tarjeta con sus fechas de corte y de pago.</li>
-            <li>Me dice cuánto queda disponible de verdad, después de lo que ya está comprometido.</li>
-            <li>Calcula la liquidez y el porcentaje de endeudamiento, y clasifica el riesgo en bajo, medio o alto.</li>
+            <li>El saldo de la cuenta no dice cuánto puedo gastar, porque todavía faltan por salir los gastos fijos y las cuotas.</li>
+            <li>Cada tarjeta tiene su cupo, su fecha de corte y sus compras a cuotas. Aquí las veo todas juntas.</li>
+            <li>Antes de comprar algo a cuotas simulo el monto y el plazo, y veo cuánto sube mi endeudamiento.</li>
             </ul>
           </div>
           <div>
             <span class="lbl">/ cómo funciona</span>
             <h5>por dentro</h5>
             <ul>
-            <li>El modelo de datos está armado alrededor del caso real: salario fijo mensual y pagos que se repiten.</li>
-            <li>Proyecta el saldo hasta el siguiente corte y simula cómo bajan las deudas según lo que pague.</li>
-            <li>Todo local. No conecta cuentas bancarias.</li>
+            <li>A los ingresos del mes les resta los gastos fijos y las cuotas. Lo que queda es lo disponible.</li>
+            <li>Con esos datos calcula el porcentaje de endeudamiento y marca el riesgo como bajo, medio o alto.</li>
+            <li>Si le digo cuánto puedo abonar de más, calcula en qué mes quedo sin deudas.</li>
             </ul>
           </div>
           <div>
@@ -554,8 +508,8 @@ footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;p
             <h5>stack</h5>
             <ul>
             <li>Flutter y Dart.</li>
-            <li>Almacenamiento local.</li>
-            <li>Lo uso yo, así que cambia cada vez que algo me estorba.</li>
+            <li>SQLite en el teléfono. No se conecta con el banco: los movimientos los registro yo.</li>
+            <li>Como la uso yo, la cambio cada vez que algo me estorba.</li>
             </ul>
           </div>
         </div>
@@ -564,8 +518,8 @@ footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;p
     </article>
     <div class="others rv">
       <div class="lbl">/ otros proyectos</div>
-      <a class="other" href="https://github.com/Jose-Fernandez-12/Task_Flow" target="_blank" rel="noopener"><b>task flow</b><span class="lbl">dart · flutter</span><span class="desc">App de tareas para practicar manejo de estado sin librerías de más.</span><span class="go">↗</span></a>
-      <a class="other" href="https://github.com/Jose-Fernandez-12/comics_geek_backend" target="_blank" rel="noopener"><b>comics geek — api</b><span class="lbl">ruby on rails · postgresql</span><span class="desc">Mi primera API seria en Rails: un catálogo de cómics sobre PostgreSQL, con pruebas.</span><span class="go">↗</span></a>
+      <a class="other" href="https://github.com/Jose-Fernandez-12/Task_Flow" target="_blank" rel="noopener"><b>task flow</b><span class="lbl">dart · flutter</span><span class="desc">App de tareas con recordatorios. La usé para practicar manejo de estado con Provider.</span><span class="go">↗</span></a>
+      <a class="other" href="https://github.com/Jose-Fernandez-12/comics_geek_backend" target="_blank" rel="noopener"><b>comics geek</b><span class="lbl">ruby on rails · postgresql</span><span class="desc">De mis primeros proyectos en Rails: el modelo de datos de un catálogo de cómics y editoriales.</span><span class="go">↗</span></a>
     </div>
   </div>
 </section>
@@ -658,14 +612,14 @@ footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;p
     <div class="rv">
       <div class="lbl red">● activo</div>
       <h4>colmena</h4>
-      <p>Orquestador de agentes de IA en Rust. Ahora: el sistema de validación y la revisión cruzada, donde un agente revisa lo que escribió otro.</p>
+      <p>Estoy probando que un agente revise los cambios antes de fusionarlos, y que no sea el mismo que escribió el código: cuando un modelo se revisa a sí mismo aprueba casi todo. Todavía no está en <b>main</b>.</p>
       <div class="tags"><span class="tag hot">en desarrollo</span><span class="tag">núcleo funcional</span></div>
     </div>
     <div class="rv">
       <div class="lbl red">● activo</div>
       <h4>orquestaflow v2</h4>
-      <p>Exportación de consultas a Excel, nodos de scraping más estables y programación de flujos por cron. Último release mergeado a <b>main</b>.</p>
-      <div class="tags"><span class="tag hot">estable</span><span class="tag">v2.0.1</span></div>
+      <p>Lo más reciente: entornos con sus propias variables, un centro de ejecuciones con la traza de cada nodo y descarga de los archivos que generó cada corrida.</p>
+      <div class="tags"><span class="tag hot">estable</span><span class="tag">v2.1.1</span></div>
     </div>
     <div class="rv">
       <div class="lbl">● en curso</div>
@@ -686,7 +640,7 @@ footer{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;p
     <div class="rv">
       <div class="lbl red">/ 01</div>
       <h4>automatizar lo repetitivo</h4>
-      <p>Si una tarea se repite, no me deja en paz hasta que la automatizo. Esa manía terminó convertida en una herramienta entera: OrquestaFlow.</p>
+      <p>Si una tarea se repite, no me deja en paz hasta que la automatizo. OrquestaFlow empezó así: me cansé de iniciar sesión y copiar tokens cada vez que quería probar un endpoint.</p>
     </div>
     <div class="rv">
       <div class="lbl red">/ 02</div>

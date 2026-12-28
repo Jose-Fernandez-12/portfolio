@@ -17,12 +17,11 @@
   const kv = rows => `<div class="eg-kv">${rows.map(([k, v]) => `<span class="eg-k">${k}</span><span>${String(v).replace(/ · /g, '\u00a0· ')}</span>`).join('')}</div>`;
 
   const PROJECTS = [
-    ['colmena', 'rust · tauri', t('varios agentes de IA sobre un mismo repo', 'several AI agents on one repo'), 'colmena'],
-    ['orquestaflow', 'typescript · node', t('procesos repetitivos en un lienzo de nodos', 'repetitive processes on a node canvas'), 'OrquestaFlow'],
-    ['daily-sense', 'flutter', t('diario emocional privado', 'private mood journal'), 'daily_sense'],
+    ['colmena', 'rust · tauri', t('varios agentes de IA en un mismo repo, sin pisarse', 'several AI agents on one repo, without clashing'), 'colmena'],
+    ['orquestaflow', 'typescript · node', t('probar y encadenar APIs sin copiar tokens', 'test and chain APIs without copying tokens'), 'OrquestaFlow'],
     ['finanzas', 'flutter', t('mis finanzas, a mi manera', 'my finances, my way'), 'Finanzas-Gastos'],
     ['task-flow', 'flutter', t('tareas, sin más', 'to-dos, nothing else'), 'Task_Flow'],
-    ['comics-geek', 'rails', t('mi primera api seria', 'my first serious api'), 'comics_geek_backend'],
+    ['comics-geek', 'rails', t('de mis primeros proyectos en rails', 'one of my first rails projects'), 'comics_geek_backend'],
   ];
 
   const COMMANDS = {
